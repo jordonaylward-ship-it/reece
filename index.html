@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mobile Bartender for Hire</title>
+<meta name="description" content="A mobile bartender for hire. Booked by the hour, from one to six hours.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: white page, huge tight black capitals centred with lots of air, then edge to edge dark photo panels stacked with no gaps, then a pill shaped portrait and stacked links. One look, light only, on purpose. */
+:root{
+  --bg:#ffffff;
+  --ink:#151515;
+  --grey:#6f6f6f;
+  --panel:#101010;
+  --on-panel:#ffffff;
+  --line:#151515;
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.3}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3{margin:0}
+.gut{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.panel :focus-visible,.panel:focus-visible{outline-color:var(--on-panel);outline-offset:-6px}
+
+/* shared type */
+.huge{font-weight:700;text-transform:uppercase;letter-spacing:-.06em;line-height:.9;text-wrap:balance}
+.caps{font-weight:500;text-transform:uppercase;letter-spacing:-.01em;color:var(--grey);text-wrap:balance}
+
+/* outlined box button with the long arrow */
+.box{display:inline-flex;align-items:center;gap:22px;border:1.5px solid var(--line);padding:18px 30px;font-weight:600;font-size:clamp(15px,1.5vw,19px);text-transform:uppercase;letter-spacing:-.02em;background:var(--bg);color:var(--ink);transition:background .2s,color .2s}
+.box svg{width:34px;height:12px;flex:none;transition:transform .2s}
+.box:hover{background:var(--ink);color:var(--bg)}
+.box:hover svg{transform:translateX(6px)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:40px 0}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
+.menu summary::-webkit-details-marker{display:none}
+.dots{display:grid;grid-template-columns:repeat(2,6px);gap:14px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.menu nav{position:absolute;top:52px;left:0;z-index:4;background:var(--bg);border:1.5px solid var(--line);padding:10px 0;min-width:220px;display:flex;flex-direction:column}
+.menu nav a{padding:12px 22px;font-weight:600;text-transform:uppercase;letter-spacing:-.02em}
+.menu nav a:hover{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{text-align:center;padding-block:clamp(110px,17vw,230px) clamp(130px,19vw,260px)}
+.hero h1{font-size:clamp(46px,12.2vw,196px)}
+.hero p{font-size:clamp(17px,2.5vw,34px);margin:14px auto 0;max-width:26em;line-height:1.12}
+
+/* stacked package panels */
+.panel{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(430px,62vw,820px);background:var(--panel);color:var(--on-panel);overflow:hidden;isolation:isolate}
+.panel::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--photo);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.panel::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.42);transition:background .4s}
+.panel:hover::before{transform:scale(1.04)}
+.panel:hover::after{background:rgba(0,0,0,.24)}
+.panel:last-child{border-radius:0 0 26px 26px}
+.panel h3{font-size:clamp(46px,9.6vw,150px)}
+.panel p{font-size:clamp(17px,2.1vw,30px);letter-spacing:-.03em;margin-top:clamp(12px,1.6vw,26px);max-width:30em}
+.panel .price{font-weight:700}
+.tag{position:absolute;top:22px;right:max(24px,env(safe-area-inset-right,0px));font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;opacity:.55}
+.go{position:absolute;bottom:26px;left:max(24px,env(safe-area-inset-left,0px));display:inline-flex;align-items:center;gap:14px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:-.01em}
+.go svg{width:34px;height:12px;transition:transform .2s}
+.panel:hover .go svg{transform:translateX(6px)}
+/* panels 1 and 4 use his real photos. The rest are stand ins until more shots come in. */
+.p1{--photo:url(pour-laughing.jpg) 42% 30%/cover no-repeat}
+.p2{--photo:radial-gradient(65% 55% at 30% 34%,#3f7a5c 0%,transparent 62%),radial-gradient(55% 60% at 84% 80%,#b7a04a 0%,transparent 60%),linear-gradient(155deg,#1f2c26,#0f1512)}
+.p3{--photo:radial-gradient(70% 55% at 68% 44%,#9a3340 0%,transparent 62%),radial-gradient(50% 55% at 16% 22%,#d07b54 0%,transparent 60%),linear-gradient(155deg,#32191d,#140b0d)}
+.p4{--photo:url(pour-tap.jpg) 62% 35%/cover no-repeat}
+.p1::after,.p4::after{background:rgba(0,0,0,.5)}
+.p1:hover::after,.p4:hover::after{background:rgba(0,0,0,.34)}
+@media (max-width:700px){.p1::before{background-position:6% 30%}}
+.p5{--photo:radial-gradient(70% 55% at 66% 30%,#8a8f96 0%,transparent 62%),radial-gradient(55% 60% at 20% 78%,#40525f 0%,transparent 62%),linear-gradient(155deg,#343a42,#12151a)}
+.p6{--photo:radial-gradient(70% 55% at 34% 36%,#d0672c 0%,transparent 62%),radial-gradient(55% 60% at 82% 82%,#7c2f5b 0%,transparent 62%),linear-gradient(155deg,#3a2118,#160c0a)}
+
+/* talk section */
+.talk{text-align:center;padding-block:clamp(110px,15vw,210px) 0}
+.talk h2{font-size:clamp(50px,13vw,210px)}
+.talk .box{margin-top:clamp(30px,4vw,56px)}
+
+/* him */
+.him{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:clamp(70px,9vw,130px) clamp(50px,6vw,80px)}
+.portrait{width:min(74vw,520px);max-width:100%;aspect-ratio:2/3;border-radius:999px;overflow:hidden;position:relative;background:linear-gradient(180deg,#a9cdd3 0%,#bcd6d6 46%,#8a7359 47%,#5a4636 100%)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.bio{font-size:clamp(16px,2.1vw,28px);font-weight:600;letter-spacing:-.035em;line-height:1.12;max-width:27em;margin-top:clamp(44px,6vw,80px)}
+.links{display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3vw,40px);margin-top:clamp(44px,6vw,80px)}
+.links a{font-size:clamp(24px,3.4vw,46px);font-weight:600;text-transform:uppercase;letter-spacing:-.04em;line-height:1;display:inline-flex;align-items:center;gap:6px}
+.links svg{width:.62em;height:.62em;transition:transform .2s}
+.links a:hover svg{transform:translate(3px,-3px)}
+.reach{margin-top:clamp(44px,6vw,80px);display:flex;flex-direction:column;gap:6px;font-size:clamp(15px,1.6vw,20px);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;color:var(--grey);user-select:all}
+.end{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2vw,26px);margin-top:clamp(40px,5vw,64px);font-size:clamp(20px,2.6vw,34px);font-weight:600;text-transform:uppercase;letter-spacing:-.04em}
+.draft{text-align:center;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;color:var(--grey);padding-block:0 28px}
+</style>
+</head>
+<body>
+<div id="top">
+  <header class="top gut">
+    <details class="menu">
+      <summary aria-label="Menu"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></summary>
+      <nav aria-label="Main">
+        <a href="#packages">Packages</a>
+        <a href="#him">Your bartender</a>
+        <a href="#book">Book</a>
+      </nav>
+    </details>
+    <a class="box" href="#book">Book the bar
+      <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg>
+    </a>
+  </header>
+
+  <section class="hero gut">
+    <h1 class="huge">The bar comes to you</h1>
+    <p class="caps">A mobile bartender for hire. Booked by the hour, from one quick round to a full six hour night</p>
+  </section>
+</div>
+
+<main>
+  <section id="packages" aria-label="Packages">
+    <a class="panel p1 gut" href="#book">
+      <h3 class="huge">1 Hour</h3>
+      <p>Welcome drinks while everyone arrives. <span class="price">From £90</span></p>
+      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+    </a>
+    <a class="panel p2 gut" href="#book">
+      <span class="tag">Photo goes here</span>
+      <h3 class="huge">2 Hours</h3>
+      <p>A small party or a garden get together. <span class="price">From £160</span></p>
+      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+    </a>
+    <a class="panel p3 gut" href="#book">
+      <span class="tag">Photo goes here</span>
+      <h3 class="huge">3 Hours</h3>
+      <p>An evening do with two signature cocktails. <span class="price">From £225</span></p>
+      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+    </a>
+    <a class="panel p4 gut" href="#book">
+      <h3 class="huge">4 Hours</h3>
+      <p>The one most people book. Three signature cocktails. <span class="price">From £285</span></p>
+      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+    </a>
+    <a class="panel p5 gut" href="#book">
+      <span class="tag">Photo goes here</span>
+      <h3 class="huge">5 Hours</h3>
+      <p>A big night for up to a hundred guests. <span class="price">From £340</span></p>
+      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+    </a>
+    <a class="panel p6 gut" href="#book">
+      <span class="tag">Photo goes here</span>
+      <h3 class="huge">6 Hours</h3>
+      <p>The full wedding, first toast to last orders. <span class="price">From £390</span></p>
+      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+    </a>
+  </section>
+
+  <section class="talk gut" id="book">
+    <h2 class="huge">Who's thirstyyyy?</h2>
+    <a class="box" href="#reach">Book now
+      <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg>
+    </a>
+  </section>
+
+  <section class="him gut" id="him">
+    <div class="portrait"><img src="portrait.jpg" alt="The bartender smiling and holding out a freshly poured beer"></div>
+    <p class="caps bio">I'm Name, a bartender who brings the whole bar to your door. Weddings, birthdays, work parties and back gardens. You pick the hours, I bring the kit, the ice and the good drinks</p>
+
+    <div class="links">
+      <a href="#him">Instagram <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
+      <a href="#him">Facebook <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
+      <a href="#him">TikTok <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
+    </div>
+
+    <div class="reach" id="reach">
+      <span>hello@yourbarname.co.uk</span>
+      <span>07000 000000</span>
+    </div>
+
+    <div class="end">
+      <span>©2026 Your bar name</span>
+      <a href="#top">Go back to top</a>
+    </div>
+  </section>
+</main>
+
+<p class="draft gut">Draft mockup. Name, prices and contact details are placeholders. Over 18s only.</p>
+
+<script>
+// close the dot menu after a link is picked
+document.querySelectorAll('.menu nav a').forEach(function(a){
+  a.addEventListener('click',function(){a.closest('details').removeAttribute('open')});
+});
+</script>
+</body>
+</html>
