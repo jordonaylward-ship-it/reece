@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mobile Bartender for Hire</title>
-<meta name="description" content="A mobile bartender for hire. Booked by the hour, from one to six hours.">
+<meta name="description" content="A mobile bartender for hire on the Gold Coast. Booked by the hour, from one to six hours.">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
@@ -86,6 +86,21 @@ p,h1,h2,h3{margin:0}
 .talk h2{font-size:clamp(50px,13vw,210px)}
 .talk .box{margin-top:clamp(30px,4vw,56px)}
 
+/* booking form */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;max-width:820px;margin:clamp(50px,7vw,90px) auto 0;text-align:left}
+.form label{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--grey)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);font:500 17px var(--sans);padding:15px 16px;-webkit-appearance:none;appearance:none}
+.form input,.form select{height:54px}
+.form select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 22px) 23px,calc(100% - 16px) 23px;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+.form textarea{min-height:120px;resize:vertical}
+.form ::placeholder{color:#a3a3a3}
+.form .trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form button.box{justify-content:center;cursor:pointer;font-family:var(--sans);width:100%}
+.form button[disabled]{opacity:.5;cursor:default}
+.form-msg{grid-column:1/-1;border:1.5px solid var(--line);padding:16px 18px;font-weight:600;text-transform:uppercase;letter-spacing:-.01em;font-size:15px;text-align:center}
+@media (max-width:620px){.form{grid-template-columns:1fr}}
+
 /* him */
 .him{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:clamp(70px,9vw,130px) clamp(50px,6vw,80px)}
 .portrait{width:min(74vw,520px);max-width:100%;aspect-ratio:2/3;border-radius:999px;overflow:hidden;position:relative;background:linear-gradient(180deg,#a9cdd3 0%,#bcd6d6 46%,#8a7359 47%,#5a4636 100%)}
@@ -118,58 +133,93 @@ p,h1,h2,h3{margin:0}
 
   <section class="hero gut">
     <h1 class="huge">The bar comes to you</h1>
-    <p class="caps">A mobile bartender for hire. Booked by the hour, from one quick round to a full six hour night</p>
+    <p class="caps">A mobile bartender for hire on the Gold Coast. Booked by the hour, from one quick round to a full six hour night</p>
   </section>
 </div>
 
 <main>
   <section id="packages" aria-label="Packages">
-    <a class="panel p1 gut" href="#book">
+    <a class="panel p1 gut" href="#book" data-hours="1">
       <h3 class="huge">1 Hour</h3>
-      <p>Welcome drinks while everyone arrives. <span class="price">From £90</span></p>
+      <p>Welcome drinks while everyone arrives. <span class="price">From $150</span></p>
       <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
-    <a class="panel p2 gut" href="#book">
+    <a class="panel p2 gut" href="#book" data-hours="2">
       <span class="tag">Photo goes here</span>
       <h3 class="huge">2 Hours</h3>
-      <p>A small party or a garden get together. <span class="price">From £160</span></p>
+      <p>A small party or a backyard get together. <span class="price">From $280</span></p>
       <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
-    <a class="panel p3 gut" href="#book">
+    <a class="panel p3 gut" href="#book" data-hours="3">
       <span class="tag">Photo goes here</span>
       <h3 class="huge">3 Hours</h3>
-      <p>An evening do with two signature cocktails. <span class="price">From £225</span></p>
+      <p>An evening do with two signature cocktails. <span class="price">From $400</span></p>
       <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
-    <a class="panel p4 gut" href="#book">
+    <a class="panel p4 gut" href="#book" data-hours="4">
       <h3 class="huge">4 Hours</h3>
-      <p>The one most people book. Three signature cocktails. <span class="price">From £285</span></p>
+      <p>The one most people book. Three signature cocktails. <span class="price">From $500</span></p>
       <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
-    <a class="panel p5 gut" href="#book">
+    <a class="panel p5 gut" href="#book" data-hours="5">
       <span class="tag">Photo goes here</span>
       <h3 class="huge">5 Hours</h3>
-      <p>A big night for up to a hundred guests. <span class="price">From £340</span></p>
+      <p>A big night for up to a hundred guests. <span class="price">From $590</span></p>
       <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
-    <a class="panel p6 gut" href="#book">
+    <a class="panel p6 gut" href="#book" data-hours="6">
       <span class="tag">Photo goes here</span>
       <h3 class="huge">6 Hours</h3>
-      <p>The full wedding, first toast to last orders. <span class="price">From £390</span></p>
+      <p>The full wedding, first toast to last drinks. <span class="price">From $670</span></p>
       <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
   </section>
 
   <section class="talk gut" id="book">
     <h2 class="huge">Who's thirstyyyy?</h2>
-    <a class="box" href="#reach">Book now
+    <a class="box" href="#enquiry">Book now
       <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg>
     </a>
+    <form class="form" id="enquiry" novalidate>
+      <label for="f-name">Your name<input id="f-name" name="Name" type="text" autocomplete="name" required></label>
+      <label for="f-phone">Phone<input id="f-phone" name="Phone" type="tel" autocomplete="tel" placeholder="04" required></label>
+      <label class="full" for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-date">Event date<input id="f-date" name="Event date" type="date" required></label>
+      <label for="f-time">Bar opens at<input id="f-time" name="Start time" type="time"></label>
+      <label for="f-hours">How many hours
+        <select id="f-hours" name="Hours">
+          <option>1 hour</option><option>2 hours</option><option>3 hours</option><option selected>4 hours</option><option>5 hours</option><option>6 hours</option><option>Not sure yet</option>
+        </select>
+      </label>
+      <label for="f-guests">Number of guests<input id="f-guests" name="Guests" type="number" min="1" inputmode="numeric" placeholder="80"></label>
+      <label for="f-type">What's the occasion
+        <select id="f-type" name="Occasion">
+          <option>Wedding</option><option>Birthday</option><option>Engagement</option><option>Work party</option><option>Boat or yacht day</option><option>House or backyard party</option><option>Something else</option>
+        </select>
+      </label>
+      <label for="f-venue">Venue and suburb<input id="f-venue" name="Venue" type="text" placeholder="Suburb and state" required></label>
+      <label for="f-drinks">Who's supplying the drinks
+        <select id="f-drinks" name="Drinks supplied by">
+          <option>We'll buy the drinks</option><option>Please quote for drinks too</option><option>Not sure yet</option>
+        </select>
+      </label>
+      <label for="f-bar">Is there a bar to work from
+        <select id="f-bar" name="Bar on site">
+          <option>Yes, the venue has one</option><option>No, please bring one</option><option>Not sure yet</option>
+        </select>
+      </label>
+      <label class="full" for="f-notes">Anything else<textarea id="f-notes" name="Notes" placeholder="Favourite cocktails, theme, indoors or outdoors"></textarea></label>
+      <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="box full" type="submit" id="f-send">Send my enquiry
+        <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg>
+      </button>
+      <p class="form-msg" id="f-msg" role="status" hidden></p>
+    </form>
   </section>
 
   <section class="him gut" id="him">
     <div class="portrait"><img src="portrait.jpg" alt="The bartender smiling and holding out a freshly poured beer"></div>
-    <p class="caps bio">I'm Name, a bartender who brings the whole bar to your door. Weddings, birthdays, work parties and back gardens. You pick the hours, I bring the kit, the ice and the good drinks</p>
+    <p class="caps bio">I'm Name, an RSA certified bartender on the Gold Coast who brings the whole bar to you. Weddings, birthdays, boat days and backyards. You pick the hours, I bring the gear, the ice and the good drinks</p>
 
     <div class="links">
       <a href="#him">Instagram <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
@@ -178,8 +228,8 @@ p,h1,h2,h3{margin:0}
     </div>
 
     <div class="reach" id="reach">
-      <span>hello@yourbarname.co.uk</span>
-      <span>07000 000000</span>
+      <span>hello@yourbarname.com.au</span>
+      <span>0400 000 000</span>
     </div>
 
     <div class="end">
@@ -189,12 +239,42 @@ p,h1,h2,h3{margin:0}
   </section>
 </main>
 
-<p class="draft gut">Draft mockup. Name, prices and contact details are placeholders. Over 18s only.</p>
+<p class="draft gut">Draft mockup. Name, prices and contact details are placeholders. RSA certified. Over 18s only.</p>
 
 <script>
 // close the dot menu after a link is picked
 document.querySelectorAll('.menu nav a').forEach(function(a){
   a.addEventListener('click',function(){a.closest('details').removeAttribute('open')});
+});
+// ---------------------------------------------------------------
+// BOOKING FORM. Put the bartender's email between the quotes below.
+// Enquiries are emailed to it through formsubmit.co, which is free.
+// The first enquiry sends him a one time confirm link to click.
+var BOOKING_EMAIL = 'PUT-EMAIL-HERE';
+// ---------------------------------------------------------------
+var form = document.getElementById('enquiry'), msg = document.getElementById('f-msg'), send = document.getElementById('f-send');
+function say(t){ msg.textContent = t; msg.hidden = false; }
+// tapping a package fills in the hours for them
+document.querySelectorAll('.panel[data-hours]').forEach(function(p){
+  p.addEventListener('click', function(){ document.getElementById('f-hours').selectedIndex = p.dataset.hours - 1; });
+});
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var missing = Array.prototype.filter.call(form.querySelectorAll('[required]'), function(el){ return !el.value.trim() || !el.checkValidity(); });
+  if (missing.length){ say('Please fill in your name, phone, email, date and venue'); missing[0].focus(); return; }
+  if (form.elements._honey.value) return;
+  if (BOOKING_EMAIL.indexOf('@') < 0){ say('Preview only. This form is not connected to an email yet, so nothing was sent'); return; }
+  var data = {};
+  Array.prototype.forEach.call(form.elements, function(el){ if (el.name && el.name !== '_honey' && el.value) data[el.name] = el.value; });
+  data._subject = 'New bar booking enquiry from ' + data.Name;
+  data._template = 'table';
+  send.disabled = true; say('Sending');
+  fetch('https://formsubmit.co/ajax/' + encodeURIComponent(BOOKING_EMAIL), {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
+  }).then(function(r){ return r.json().then(function(j){ if (!r.ok || String(j.success) !== 'true') throw new Error(); }); })
+    .then(function(){ form.reset(); say('Thanks. Your enquiry is sent and you will hear back soon'); })
+    .catch(function(){ say('That did not send. Please try again, or call or message instead'); })
+    .then(function(){ send.disabled = false; });
 });
 </script>
 </body>
