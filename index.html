@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mobile Bartender for Hire</title>
-<meta name="description" content="A mobile bartender for hire on the Gold Coast. Booked by the hour, from one to six hours.">
+<title>Pickled Private Bartending | Gold Coast</title>
+<meta name="description" content="Pickled is a mobile bartender for hire on the Gold Coast. RSA certified, booked by the hour, from one to six hours.">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
@@ -17,6 +17,7 @@
   --panel:#101010;
   --on-panel:#ffffff;
   --line:#151515;
+  --pink:#f70e86;
   --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
   color-scheme:light;
 }
@@ -27,7 +28,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17p
 a{color:inherit;text-decoration:none}
 p,h1,h2,h3{margin:0}
 .gut{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
 .panel :focus-visible,.panel:focus-visible{outline-color:var(--on-panel);outline-offset:-6px}
 
 /* shared type */
@@ -37,19 +38,23 @@ p,h1,h2,h3{margin:0}
 /* outlined box button with the long arrow */
 .box{display:inline-flex;align-items:center;gap:22px;border:1.5px solid var(--line);padding:18px 30px;font-weight:600;font-size:clamp(15px,1.5vw,19px);text-transform:uppercase;letter-spacing:-.02em;background:var(--bg);color:var(--ink);transition:background .2s,color .2s}
 .box svg{width:34px;height:12px;flex:none;transition:transform .2s}
-.box:hover{background:var(--ink);color:var(--bg)}
+.box:hover{background:var(--pink);border-color:var(--pink);color:var(--bg)}
 .box:hover svg{transform:translateX(6px)}
 
 /* top bar */
-.top{display:flex;justify-content:space-between;align-items:center;padding-block:40px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:32px 0}
+.brand{display:block;flex:0 1 auto;min-width:0}
+.brand img{display:block;height:clamp(22px,3.2vw,40px);width:auto;max-width:100%}
+.top-right{display:flex;align-items:center;gap:6px}
+@media (max-width:520px){.top .box{padding:14px 16px;gap:12px}.top .box svg{width:24px}}
 .menu{position:relative}
 .menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
 .menu summary::-webkit-details-marker{display:none}
 .dots{display:grid;grid-template-columns:repeat(2,6px);gap:14px}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--ink)}
-.menu nav{position:absolute;top:52px;left:0;z-index:4;background:var(--bg);border:1.5px solid var(--line);padding:10px 0;min-width:220px;display:flex;flex-direction:column}
+.menu nav{position:absolute;top:52px;right:0;z-index:4;background:var(--bg);border:1.5px solid var(--line);padding:10px 0;min-width:220px;display:flex;flex-direction:column}
 .menu nav a{padding:12px 22px;font-weight:600;text-transform:uppercase;letter-spacing:-.02em}
-.menu nav a:hover{background:var(--ink);color:var(--bg)}
+.menu nav a:hover{background:var(--pink);color:var(--bg)}
 
 /* hero */
 .hero{text-align:center;padding-block:clamp(110px,17vw,230px) clamp(130px,19vw,260px)}
@@ -117,6 +122,7 @@ p,h1,h2,h3{margin:0}
 .links svg{width:.62em;height:.62em;transition:transform .2s}
 .links a:hover svg{transform:translate(3px,-3px)}
 .reach{margin-top:clamp(44px,6vw,80px);display:flex;flex-direction:column;gap:6px;font-size:clamp(15px,1.6vw,20px);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;color:var(--grey);user-select:all}
+.mascot{width:min(64vw,300px);max-width:100%;height:auto;margin-top:clamp(50px,6vw,80px)}
 .end{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2vw,26px);margin-top:clamp(40px,5vw,64px);font-size:clamp(20px,2.6vw,34px);font-weight:600;text-transform:uppercase;letter-spacing:-.04em}
 .draft{text-align:center;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;color:var(--grey);padding-block:0 28px}
 </style>
@@ -124,6 +130,8 @@ p,h1,h2,h3{margin:0}
 <body>
 <div id="top">
   <header class="top gut">
+    <a class="brand" href="#top"><img src="logo-pickled.png" alt="Pickled"></a>
+    <div class="top-right">
     <details class="menu">
       <summary aria-label="Menu"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></summary>
       <nav aria-label="Main">
@@ -132,9 +140,10 @@ p,h1,h2,h3{margin:0}
         <a href="#book">Book</a>
       </nav>
     </details>
-    <a class="box" href="#book">Book the bar
+    <a class="box" href="#book">Book
       <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg>
     </a>
+    </div>
   </header>
 
   <section class="hero gut">
@@ -185,10 +194,9 @@ p,h1,h2,h3{margin:0}
     <h3>Add ons</h3>
     <ul>
       <li>Second bartender $50 an hour</li>
-      <li>Mobile bar $150</li>
       <li>Travel outside the Gold Coast, quoted</li>
     </ul>
-    <p>Prices cover the bartender and bar gear. You supply the drinks, or ask for a quote on those too</p>
+    <p>Prices cover the bartender and bar gear. You supply the drinks and a table or bench to work from, or ask for a quote on drinks too</p>
   </section>
 
   <section class="talk gut" id="book">
@@ -219,9 +227,9 @@ p,h1,h2,h3{margin:0}
           <option>We'll buy the drinks</option><option>Please quote for drinks too</option><option>Not sure yet</option>
         </select>
       </label>
-      <label for="f-bar">Is there a bar to work from
+      <label for="f-bar">Where will he set up
         <select id="f-bar" name="Bar on site">
-          <option>Yes, the venue has one</option><option>No, please bring one</option><option>Not sure yet</option>
+          <option>Yes, the venue has a bar</option><option>Yes, a table or bench</option><option>Not sure yet</option>
         </select>
       </label>
       <label class="full" for="f-notes">Anything else<textarea id="f-notes" name="Notes" placeholder="Favourite cocktails, theme, indoors or outdoors"></textarea></label>
@@ -235,7 +243,7 @@ p,h1,h2,h3{margin:0}
 
   <section class="him gut" id="him">
     <div class="portrait"><img src="portrait.jpg" alt="The bartender smiling and holding out a freshly poured beer"></div>
-    <p class="caps bio">I'm Name, an RSA certified bartender on the Gold Coast who brings the whole bar to you. Weddings, birthdays, boat days and backyards. You pick the hours, I bring the gear, the ice and the good drinks</p>
+    <p class="caps bio">I'm Reece, the RSA certified bartender behind Pickled. I bring the whole bar to you, anywhere on the Gold Coast. Weddings, birthdays, boat days and backyards. You pick the hours, I bring the gear, the ice and the good drinks</p>
 
     <div class="links">
       <a href="#him">Instagram <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
@@ -244,18 +252,20 @@ p,h1,h2,h3{margin:0}
     </div>
 
     <div class="reach" id="reach">
-      <span>hello@yourbarname.com.au</span>
+      <span>pickledbargc@outlook.com</span>
       <span>0400 000 000</span>
     </div>
 
+    <img class="mascot" src="logo-pickle.png" alt="Pickled private bartending">
+
     <div class="end">
-      <span>©2026 Your bar name</span>
+      <span>©2026 Pickled</span>
       <a href="#top">Go back to top</a>
     </div>
   </section>
 </main>
 
-<p class="draft gut">Draft mockup. Name, prices and contact details are placeholders. RSA certified. Over 18s only.</p>
+<p class="draft gut">RSA certified. Over 18s only. Please drink responsibly.</p>
 
 <script>
 // close the dot menu after a link is picked
@@ -265,8 +275,9 @@ document.querySelectorAll('.menu nav a').forEach(function(a){
 // ---------------------------------------------------------------
 // BOOKING FORM. Put the bartender's email between the quotes below.
 // Enquiries are emailed to it through formsubmit.co, which is free.
-// The first enquiry sends him a one time confirm link to click.
-var BOOKING_EMAIL = 'PUT-EMAIL-HERE';
+// The first enquiry sends a one time confirm link to that inbox, which must be clicked.
+// For testing, swap in jordon@live.com.au, then swap back.
+var BOOKING_EMAIL = 'pickledbargc@outlook.com';
 // ---------------------------------------------------------------
 var form = document.getElementById('enquiry'), msg = document.getElementById('f-msg'), send = document.getElementById('f-send');
 function say(t){ msg.textContent = t; msg.hidden = false; }
@@ -282,7 +293,7 @@ form.addEventListener('submit', function(e){
   if (BOOKING_EMAIL.indexOf('@') < 0){ say('Preview only. This form is not connected to an email yet, so nothing was sent'); return; }
   var data = {};
   Array.prototype.forEach.call(form.elements, function(el){ if (el.name && el.name !== '_honey' && el.value) data[el.name] = el.value; });
-  data._subject = 'New bar booking enquiry from ' + data.Name;
+  data._subject = 'New Pickled booking enquiry from ' + data.Name;
   data._template = 'table';
   send.disabled = true; say('Sending');
   fetch('https://formsubmit.co/ajax/' + encodeURIComponent(BOOKING_EMAIL), {
