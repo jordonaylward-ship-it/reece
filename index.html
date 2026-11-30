@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pickled Private Bartending | Gold Coast</title>
-<meta name="description" content="Pickled is a mobile bartender for hire on the Gold Coast. RSA certified, booked by the hour, from one to six hours.">
+<meta name="description" content="Pickled is a mobile bartender for hire on the Gold Coast. RSA certified cocktail packages from $375 for parties, weddings and boat days.">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
@@ -97,6 +97,13 @@ p,h1,h2,h3{margin:0}
 .extras ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:clamp(20px,2.6vw,34px);font-weight:600;text-transform:uppercase;letter-spacing:-.04em;line-height:1}
 .extras p{font-size:clamp(14px,1.4vw,17px);font-weight:500;text-transform:uppercase;color:var(--grey);max-width:34em;text-wrap:balance}
 
+/* packages */
+.badge{position:absolute;top:22px;right:max(24px,env(safe-area-inset-right,0px));background:var(--pink);color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:8px 14px}
+.panel .price-big{font-size:clamp(40px,7vw,96px);font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:clamp(14px,2vw,26px)}
+.extras{gap:clamp(48px,6vw,80px)}
+.ex-block{display:flex;flex-direction:column;align-items:center;gap:16px}
+.deposit{font-size:clamp(17px,2vw,24px)!important;font-weight:700!important;color:var(--ink)!important;letter-spacing:-.03em}
+
 /* booking form */
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;max-width:820px;margin:clamp(50px,7vw,90px) auto 0;text-align:left}
 .form label{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--grey)}
@@ -148,55 +155,56 @@ p,h1,h2,h3{margin:0}
 
   <section class="hero gut">
     <h1 class="huge">The bar comes to you</h1>
-    <p class="caps">A mobile bartender for hire on the Gold Coast. Booked by the hour, from one quick round to a full six hour night</p>
+    <p class="caps">RSA certified private bartending on the Gold Coast. Three simple packages, from a three hour party to a six hour night</p>
   </section>
 </div>
 
 <main>
   <section id="packages" aria-label="Packages">
-    <a class="panel p1 gut" href="#book" data-hours="1">
-      <h3 class="huge">1 Hour</h3>
-      <p>Welcome drinks while everyone arrives. <span class="price">$150</span></p>
-      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+    <a class="panel p1 gut" href="#book" data-pack="0">
+      <h3 class="huge">Basic</h3>
+      <p>3 hours. Up to 4 cocktails.</p>
+      <p class="price-big">$375</p>
+      <span class="go">Book Basic <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
-    <a class="panel p2 gut" href="#book" data-hours="2">
-      <span class="tag">Photo goes here</span>
-      <h3 class="huge">2 Hours</h3>
-      <p>A small party or a backyard get together. <span class="price">$250</span></p>
-      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+    <a class="panel p4 gut" href="#book" data-pack="1">
+      <span class="badge">Recommended</span>
+      <h3 class="huge">Classic</h3>
+      <p>4 hours plus 1 hour free. Up to 4 cocktails.</p>
+      <p class="price-big">$500</p>
+      <span class="go">Book Classic <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
-    <a class="panel p3 gut" href="#book" data-hours="3">
-      <span class="tag">Photo goes here</span>
-      <h3 class="huge">3 Hours</h3>
-      <p>An evening do with two signature cocktails. <span class="price">$340</span></p>
-      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
-    </a>
-    <a class="panel p4 gut" href="#book" data-hours="4">
-      <h3 class="huge">4 Hours</h3>
-      <p>The one most people book. Three signature cocktails. <span class="price">$430</span></p>
-      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
-    </a>
-    <a class="panel p5 gut" href="#book" data-hours="5">
-      <span class="tag">Photo goes here</span>
-      <h3 class="huge">5 Hours</h3>
-      <p>A big night for up to a hundred guests. <span class="price">$510</span></p>
-      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
-    </a>
-    <a class="panel p6 gut" href="#book" data-hours="6">
-      <span class="tag">Photo goes here</span>
-      <h3 class="huge">6 Hours</h3>
-      <p>The full wedding, first toast to last drinks. <span class="price">$590</span></p>
-      <span class="go">Book this <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+    <a class="panel p6 gut" href="#book" data-pack="2">
+      <h3 class="huge">Premium</h3>
+      <p>5 hours plus 1 hour free. Up to 4 cocktails, plus a signature cocktail made just for your event.</p>
+      <p class="price-big">$625</p>
+      <span class="go">Book Premium <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
   </section>
 
-  <section class="extras gut" aria-label="Extras">
-    <h3>Add ons</h3>
-    <ul>
-      <li>Second bartender $50 an hour</li>
-      <li>Travel outside the Gold Coast, quoted</li>
-    </ul>
-    <p>Prices cover the bartender and bar gear. You supply the drinks and a table or bench to work from, or ask for a quote on drinks too</p>
+  <section class="extras gut" aria-label="What's included and extras">
+    <div class="ex-block">
+      <h3>Every package includes</h3>
+      <ul>
+        <li>Your bartender</li>
+        <li>All the cocktail gear</li>
+        <li>A personalised menu and shopping list</li>
+        <li>Ice and garnishes</li>
+        <li>Set up and pack down</li>
+      </ul>
+      <p>One bartender looks after up to 25 guests. You supply the alcohol and the glassware or cups</p>
+    </div>
+    <div class="ex-block">
+      <h3>Extras</h3>
+      <ul>
+        <li>Extra hour $125</li>
+        <li>Extra bartender $90 an hour</li>
+        <li>All mixers supplied from $300</li>
+        <li>Travel outside the Gold Coast, quoted</li>
+      </ul>
+      <p>Add a bartender for every 25 guests. With mixers supplied we bring the mixers, juices and syrups, so you only buy the spirits. Final mixers price confirmed with your quote</p>
+    </div>
+    <p class="deposit">A 50% non refundable deposit locks in your date</p>
   </section>
 
   <section class="talk gut" id="book">
@@ -210,26 +218,31 @@ p,h1,h2,h3{margin:0}
       <label class="full" for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
       <label for="f-date">Event date<input id="f-date" name="Event date" type="date" required></label>
       <label for="f-time">Bar opens at<input id="f-time" name="Start time" type="time"></label>
-      <label for="f-hours">How many hours
-        <select id="f-hours" name="Hours">
-          <option>1 hour</option><option>2 hours</option><option>3 hours</option><option selected>4 hours</option><option>5 hours</option><option>6 hours</option><option>Not sure yet</option>
+      <label for="f-hours">Which package
+        <select id="f-hours" name="Package">
+          <option>Basic, 3 hours, $375</option><option selected>Classic, 4 hours plus 1 free, $500</option><option>Premium, 5 hours plus 1 free, $625</option><option>Not sure yet</option>
         </select>
       </label>
-      <label for="f-guests">Number of guests<input id="f-guests" name="Guests" type="number" min="1" inputmode="numeric" placeholder="80"></label>
+      <label for="f-guests">Number of guests<input id="f-guests" name="Guests" type="number" min="1" inputmode="numeric" placeholder="25"></label>
       <label for="f-type">What's the occasion
         <select id="f-type" name="Occasion">
           <option>Wedding</option><option>Birthday</option><option>Engagement</option><option>Work party</option><option>Boat or yacht day</option><option>House or backyard party</option><option>Something else</option>
         </select>
       </label>
       <label for="f-venue">Venue and suburb<input id="f-venue" name="Venue" type="text" placeholder="Suburb and state" required></label>
-      <label for="f-drinks">Who's supplying the drinks
-        <select id="f-drinks" name="Drinks supplied by">
-          <option>We'll buy the drinks</option><option>Please quote for drinks too</option><option>Not sure yet</option>
+      <label for="f-drinks">Mixers
+        <select id="f-drinks" name="Mixers">
+          <option>We'll buy everything</option><option>Please supply all mixers, from $300</option><option>Not sure yet</option>
         </select>
       </label>
       <label for="f-bar">Where will he set up
         <select id="f-bar" name="Bar on site">
           <option>Yes, the venue has a bar</option><option>Yes, a table or bench</option><option>Not sure yet</option>
+        </select>
+      </label>
+      <label class="full" for="f-extras">Extras
+        <select id="f-extras" name="Extras">
+          <option>None for now</option><option>Extra hour, $125</option><option>Extra bartender, $90 an hour</option><option>Extra hour and extra bartender</option><option>Not sure yet</option>
         </select>
       </label>
       <label class="full" for="f-notes">Anything else<textarea id="f-notes" name="Notes" placeholder="Favourite cocktails, theme, indoors or outdoors"></textarea></label>
@@ -243,7 +256,7 @@ p,h1,h2,h3{margin:0}
 
   <section class="him gut" id="him">
     <div class="portrait"><img src="portrait.jpg" alt="The bartender smiling and holding out a freshly poured beer"></div>
-    <p class="caps bio">I'm Reece, the RSA certified bartender behind Pickled. I bring the whole bar to you, anywhere on the Gold Coast. Weddings, birthdays, boat days and backyards. You pick the hours, I bring the gear, the ice and the good drinks</p>
+    <p class="caps bio">I'm Reece, the RSA certified bartender behind Pickled. I come to you, anywhere on the Gold Coast. Weddings, birthdays, boat days and backyards. You pick the package and buy the drinks. I bring the gear, the ice, the garnishes and the cocktails</p>
 
     <div class="links">
       <a href="#him">Instagram <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
@@ -281,9 +294,9 @@ var BOOKING_EMAIL = 'pickledbargc@outlook.com';
 // ---------------------------------------------------------------
 var form = document.getElementById('enquiry'), msg = document.getElementById('f-msg'), send = document.getElementById('f-send');
 function say(t){ msg.textContent = t; msg.hidden = false; }
-// tapping a package fills in the hours for them
-document.querySelectorAll('.panel[data-hours]').forEach(function(p){
-  p.addEventListener('click', function(){ document.getElementById('f-hours').selectedIndex = p.dataset.hours - 1; });
+// tapping a package picks it in the form
+document.querySelectorAll('.panel[data-pack]').forEach(function(p){
+  p.addEventListener('click', function(){ document.getElementById('f-hours').selectedIndex = +p.dataset.pack; });
 });
 form.addEventListener('submit', function(e){
   e.preventDefault();
