@@ -2,14 +2,14 @@
 <html lang="en-AU">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pickled Private Bartending | Gold Coast</title>
-<meta name="description" content="A mobile bartender for hire on the Gold Coast. Three packages, from a three hour party to a five hour night. You buy the drinks, we bring the bar.">
+<title>Pickled — Perfectly Poured, Unexpectedly Pickled</title>
+<meta name="description" content="Professional cocktail service for private events on the Gold Coast. Birthdays, boat days, hens and bucks, work functions and weddings, across the Gold Coast and beyond.">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="icon" type="image/png" href="logo-pickle.png">
 <link rel="apple-touch-icon" href="logo-pickle.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pickled Private Bartending | Gold Coast">
-<meta property="og:description" content="Gold Coast mobile bartender for birthdays, boat days, hens and bucks, work parties and weddings. You buy the drinks, I run the bar.">
+<meta property="og:title" content="Pickled — Perfectly Poured, Unexpectedly Pickled">
+<meta property="og:description" content="Professional cocktail service for private events on the Gold Coast. Birthdays, boat days, hens and bucks, work functions and weddings, across the Gold Coast and beyond.">
 <meta property="og:url" content="https://jordonaylward-ship-it.github.io/reece/">
 <meta property="og:image" content="https://jordonaylward-ship-it.github.io/reece/pour-laughing.jpg">
 <meta name="theme-color" content="#ffffff">
@@ -24,7 +24,6 @@
   --panel:#101010;
   --on-panel:#ffffff;
   --line:#151515;
-  --pink:#f70e86;
   --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
   color-scheme:light;
 }
@@ -35,7 +34,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17p
 a{color:inherit;text-decoration:none}
 p,h1,h2,h3{margin:0}
 .gut{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .panel :focus-visible,.panel:focus-visible{outline-color:var(--on-panel);outline-offset:-6px}
 
 /* shared type */
@@ -45,23 +44,19 @@ p,h1,h2,h3{margin:0}
 /* outlined box button with the long arrow */
 .box{display:inline-flex;align-items:center;gap:22px;border:1.5px solid var(--line);padding:18px 30px;font-weight:600;font-size:clamp(15px,1.5vw,19px);text-transform:uppercase;letter-spacing:-.02em;background:var(--bg);color:var(--ink);transition:background .2s,color .2s}
 .box svg{width:34px;height:12px;flex:none;transition:transform .2s}
-.box:hover{background:var(--pink);border-color:var(--pink);color:var(--bg)}
+.box:hover{background:var(--ink);color:var(--bg)}
 .box:hover svg{transform:translateX(6px)}
 
 /* top bar */
-.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:32px 0}
-.brand{display:block;flex:0 1 auto;min-width:0}
-.brand img{display:block;height:clamp(22px,3.2vw,40px);width:auto;max-width:100%}
-.top-right{display:flex;align-items:center;gap:6px}
-@media (max-width:520px){.top .box{padding:14px 16px;gap:12px}.top .box svg{width:24px}}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:40px 0}
 .menu{position:relative}
 .menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
 .menu summary::-webkit-details-marker{display:none}
 .dots{display:grid;grid-template-columns:repeat(2,6px);gap:14px}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--ink)}
-.menu nav{position:absolute;top:52px;right:0;z-index:4;background:var(--bg);border:1.5px solid var(--line);padding:10px 0;min-width:220px;display:flex;flex-direction:column}
+.menu nav{position:absolute;top:52px;left:0;z-index:4;background:var(--bg);border:1.5px solid var(--line);padding:10px 0;min-width:220px;display:flex;flex-direction:column}
 .menu nav a{padding:12px 22px;font-weight:600;text-transform:uppercase;letter-spacing:-.02em}
-.menu nav a:hover{background:var(--pink);color:var(--bg)}
+.menu nav a:hover{background:var(--ink);color:var(--bg)}
 
 /* hero */
 .hero{text-align:center;padding-block:clamp(56px,8vw,110px) clamp(130px,19vw,260px)}
@@ -84,7 +79,7 @@ p,h1,h2,h3{margin:0}
 .go{position:absolute;bottom:26px;left:max(24px,env(safe-area-inset-left,0px));display:inline-flex;align-items:center;gap:14px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:-.01em}
 .go svg{width:34px;height:12px;transition:transform .2s}
 .panel:hover .go svg{transform:translateX(6px)}
-/* Basic and Classic use his real photos. The rest are stand ins until more shots come in. */
+/* The first two packages use his real photos. The rest are stand ins until more shots come in. */
 .p1{--photo:url(pour-laughing.jpg) 42% 30%/cover no-repeat}
 .p2{--photo:url(pour-tap.jpg) 62% 35%/cover no-repeat}
 .p1::after,.p2::after{background:rgba(0,0,0,.58)}
@@ -95,7 +90,7 @@ p,h1,h2,h3{margin:0}
 .panel ul{list-style:none;margin:clamp(14px,1.8vw,26px) 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:clamp(14px,1.5vw,20px);font-weight:500;letter-spacing:-.01em;max-width:34em;padding-bottom:56px}
 .panel li::before{content:"— "}
 .p3{--photo:radial-gradient(70% 55% at 68% 44%,#9a3340 0%,transparent 62%),radial-gradient(50% 55% at 16% 22%,#d07b54 0%,transparent 60%),linear-gradient(155deg,#32191d,#140b0d)}
-.p2 .tag{opacity:1;background:var(--pink);color:#fff;font-weight:700;padding:8px 14px}
+.p2 .tag{opacity:1;background:#fff;color:#151515;padding:6px 10px}
 /* packages heading */
 .pk-head{text-align:center;padding-block:0 clamp(40px,5vw,70px)}
 .pk-head h2{font-size:clamp(46px,10vw,150px)}
@@ -133,15 +128,15 @@ p,h1,h2,h3{margin:0}
 .drinks{text-align:center;padding-block:clamp(90px,12vw,170px) 0}
 .drinks h2{font-size:clamp(46px,10vw,150px)}
 .drinks .caps{font-size:clamp(15px,1.8vw,22px);margin:14px auto 0;max-width:30em}
-.drink-grid{columns:2;column-gap:20px;max-width:1000px;margin:clamp(40px,5vw,70px) auto 0;text-align:left}
-.drink-grid>div{break-inside:avoid;margin-bottom:30px}
-.drink-grid h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--pink);margin-bottom:10px}
-.drink-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.drink-grid li{font-size:17px;line-height:1.3}
-.drink-grid b{font-weight:600;letter-spacing:-.01em}
-.drink-grid li span{display:block;color:var(--grey);font-size:13px}
-@media(max-width:799px){.drink-grid li{font-size:15px}}
-@media(min-width:800px){.drink-grid{columns:3;column-gap:48px}.drink-grid li span{font-size:14px}}
+.drink-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;max-width:1000px;margin:clamp(40px,5vw,70px) auto 0;text-align:left;align-items:start}
+@media (max-width:860px){.drink-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.drink-grid{grid-template-columns:1fr;gap:36px}}
+.drink-grid li{border-bottom:1px solid #e6e6e6;padding-bottom:12px}
+.drink-grid li:last-child{border-bottom:0;padding-bottom:0}
+.drink-grid h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--grey);border-top:1.5px solid var(--line);padding-top:12px;margin-bottom:14px}
+.drink-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.drink-grid b{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:700;text-transform:uppercase;letter-spacing:-.04em;line-height:1;margin-bottom:4px}
+.drink-grid li span{color:var(--grey);font-size:15px}
 .hero .occasions{font-size:clamp(14px,1.6vw,19px);margin-top:18px}
 .menu-note{font-size:clamp(14px,1.5vw,18px);margin:clamp(32px,4vw,52px) auto 0;max-width:30em}
 .faq{max-width:820px;margin:0 auto;padding-block:clamp(70px,9vw,130px) 0}
@@ -192,7 +187,7 @@ p,h1,h2,h3{margin:0}
 .links a:hover svg{transform:translate(3px,-3px)}
 .reach{margin-top:clamp(44px,6vw,80px);display:flex;flex-direction:column;gap:6px;font-size:clamp(15px,1.6vw,20px);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;color:var(--grey)}
 .reach a{padding:6px 0}
-.reach a:hover{color:var(--pink)}
+.reach a:hover{color:var(--ink)}
 .end{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2vw,26px);margin-top:clamp(40px,5vw,64px);font-size:clamp(20px,2.6vw,34px);font-weight:600;text-transform:uppercase;letter-spacing:-.04em}
 .draft{text-align:center;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;color:var(--grey);padding-block:0 28px}
 </style>
@@ -200,8 +195,6 @@ p,h1,h2,h3{margin:0}
 <body>
 <div id="top">
   <header class="top gut">
-    <a class="brand" href="#top"><img src="logo-pickled.png" alt="Pickled"></a>
-    <div class="top-right">
     <details class="menu">
       <summary aria-label="Menu"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></summary>
       <nav aria-label="Main">
@@ -213,41 +206,40 @@ p,h1,h2,h3{margin:0}
         <a href="#book">Book</a>
       </nav>
     </details>
-    <a class="box" href="#book">Book
+    <a class="box" href="#book">Book the bar
       <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg>
     </a>
-    </div>
   </header>
 
   <section class="hero gut">
-    <img class="logo" src="logo-pickle.png" width="900" height="778" alt="Pickled, private bartending">
+    <img class="logo" src="logo-top.png" width="900" height="900" alt="Pickled. Perfectly poured, unexpectedly pickled">
     <h1 class="huge">The bar comes to you</h1>
-    <p class="caps">Gold Coast mobile bartender. You buy the drinks, I run the bar</p>
-    <p class="caps occasions">Birthdays, boat days, hens and bucks, work parties and weddings. Gold Coast, and further afield on request</p>
+    <p class="caps">Professional cocktail service for private events on the Gold Coast</p>
+    <p class="caps occasions">Birthdays, boat days, hens and bucks, work functions and weddings, across the Gold Coast and beyond</p>
   </section>
 </div>
 
 <main>
   <section id="packages" aria-label="Packages">
     <div class="pk-head gut">
-      <h2 class="huge">Bartender hire</h2>
-      <p class="caps">You provide the bar or a bench, I bring everything else</p>
+      <h2 class="huge">Pickled packages</h2>
+      <p class="caps">You provide the space. We bring everything else</p>
     </div>
     <a class="panel p1 gut" href="#book" data-pkg="0">
-      <h3 class="huge">Basic</h3>
+      <h3 class="huge">Little Pickle</h3>
       <p>1 bartender · 3 hours · up to 25 guests · up to 4 cocktails · ice and garnishes included · <span class="price">$350</span></p>
-      <span class="go">Book Basic <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+      <span class="go">Book Little Pickle <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
     <a class="panel p2 gut" href="#book" data-pkg="1">
       <span class="tag">Recommended</span>
-      <h3 class="huge">Classic</h3>
+      <h3 class="huge">Big Pickle</h3>
       <p>1 bartender · 4 hours · up to 25 guests · up to 4 cocktails · ice and garnishes included · <span class="price">$450</span></p>
-      <span class="go">Book Classic <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+      <span class="go">Book Big Pickle <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
     <a class="panel p3 gut" href="#book" data-pkg="2">
-      <h3 class="huge">Premium</h3>
+      <h3 class="huge">The Whole Jar</h3>
       <p>2 bartenders · 5 hours · up to 50 guests · up to 4 cocktails plus your own signature cocktail · ice and garnishes included · <span class="price">$1,195</span></p>
-      <span class="go">Book Premium <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
+      <span class="go">Book The Whole Jar <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
     <a class="panel p5 gut" href="#book" data-pkg="3">
       <span class="tag">Coming soon</span>
@@ -260,57 +252,60 @@ p,h1,h2,h3{margin:0}
   <section class="extras gut" aria-label="Extras">
     <h3>Add to any package</h3>
     <dl>
-      <div><dt>Extra hour · $125</dt><dd>Keep the bar open longer than your package allows.</dd></div>
-      <div><dt>Extra bartender · $130 an hour</dt><dd>For bigger groups. You'll need 1 bartender for every 25 guests.</dd></div>
+      <div><dt>Extra hour · $125</dt><dd>Extend your event beyond your package hours.</dd></div>
+      <div><dt>Extra bartender · $130 an hour</dt><dd>Recommended for larger events, with one bartender for every 25 guests.</dd></div>
+      <div><dt>Mixers and supplies · quoted per event</dt><dd>Mixers, juices, syrups and soft drinks are sourced for you, so the only thing you need to supply is the alcohol.</dd></div>
+      <div><dt>Alcohol order service · free</dt><dd>Your alcohol order is prepared as a ready-to-pay delivery from a bottle shop. Approve and pay, and it's delivered to your event in your name. An adult with ID must be present to accept the delivery.</dd></div>
     </dl>
-    <p>A 50% non-refundable deposit locks in your date.</p>
+    <p>A 50% non-refundable deposit secures your date.</p>
   </section>
 
   <section class="maths gut" id="maths" aria-label="Why choose Pickled">
     <h2 class="huge">Why Pickled</h2>
-    <p class="caps">Bar-quality cocktails at your place, without the venue</p>
+    <p class="caps">Bar-quality cocktails to match your occasion</p>
     <div class="why">
-      <div><b>Professional cocktail service</b><span>Properly made cocktails, shaken and served by an experienced bartender, not a mate with a jug.</span></div>
-      <div><b>A menu made for you</b><span>Pick your favourites and I build your cocktail menu around them.</span></div>
-      <div><b>No guesswork shopping</b><span>You get an exact shopping list, so you buy what's needed and nothing goes to waste.</span></div>
-      <div><b>You enjoy the party</b><span>I set up, run the bar and pack down. You don't lift a finger.</span></div>
-      <div><b>Something for everyone</b><span>Mocktails and alcohol-free spritzes, so non-drinkers get something good too.</span></div>
-      <div><b>Responsible service</b><span>RSA certified, so drinks are served safely and your guests are looked after.</span></div>
+      <div><b>Professional cocktail service</b><span>Expertly made cocktails, prepared and served by an experienced bartender.</span></div>
+      <div><b>A menu made for you</b><span>Choose your favourites and your cocktail menu is built around them.</span></div>
+      <div><b>No guesswork shopping</b><span>A tailored shopping list, or a ready-to-pay delivery order prepared for you. You buy only what's needed.</span></div>
+      <div><b>Relax and enjoy</b><span>Setup, service and pack-down are all taken care of, so you can enjoy your event.</span></div>
+      <div><b>Something for everyone</b><span>Mocktails and alcohol-free spritzes, so every guest has something to enjoy.</span></div>
+      <div><b>A pickle on every bar</b><span>Every Pickled bar comes with a jar of pickles for guests to try. That's the unexpected part.</span></div>
     </div>
   </section>
 
   <section class="drinks gut" id="drinks" aria-label="Cocktail menu">
     <h2 class="huge">The menu</h2>
-    <p class="caps">Pick up to 4 with any package, plus a signature cocktail with Premium. Fewer spirits means a cheaper shopping list</p>
+    <p class="caps">Pick up to 4 with any package, plus a signature cocktail with The Whole Jar. Fewer spirits means a cheaper shopping list</p>
     <div class="drink-grid">
       <div><h3>Vodka</h3><ul>
-        <li><b>Cosmopolitan</b><span>Cranberry, lime, orange liqueur</span></li>
+        <li><b>Cosmopolitan</b><span>Cranberry, orange liqueur, lime</span></li>
         <li><b>Lychee Martini</b><span>Lychee, lime</span></li>
       </ul></div>
       <div><h3>Gin</h3><ul>
         <li><b>East Side</b><span>Cucumber, mint, lime</span></li>
         <li><b>South Side</b><span>Mint, lime</span></li>
       </ul></div>
+      <div><h3>Whiskey</h3><ul>
+        <li><b>Old Fashioned</b><span>Sugar, bitters, orange</span></li>
+        <li><b>Whiskey Sour</b><span>Lemon, sugar</span></li>
+        <li><b>Pickleback</b><span>A shot of whiskey, chased with pickle brine</span></li>
+      </ul></div>
       <div><h3>Tequila</h3><ul>
         <li><b>Margarita</b><span>Orange liqueur, lime</span></li>
-        <li><b>Tommy's</b><span>Agave, lime</span></li>
+        <li><b>Tommy's Margarita</b><span>Agave, lime</span></li>
         <li><b>Spicy Margarita</b><span>Chilli, orange liqueur, lime</span></li>
         <li><b>Spicy Coconut Margarita</b><span>Chilli, coconut, lime</span></li>
       </ul></div>
-      <div><h3>Whiskey and rum</h3><ul>
-        <li><b>Old Fashioned</b><span>Sugar, bitters, orange</span></li>
-        <li><b>Whiskey Sour</b><span>Lemon, sugar</span></li>
-        <li><b>Mojito</b><span>Mint, lime, soda</span></li>
-      </ul></div>
-      <div><h3>Sours</h3><ul>
-        <li><b>Amaretto Sour</b><span>Amaretto, lemon</span></li>
-        <li><b>Chambord Sour</b><span>Raspberry liqueur, lemon</span></li>
+      <div><h3>Rum &amp; Liqueur</h3><ul>
+        <li><b>Mojito</b><span>Rum, mint, lime, soda</span></li>
+        <li><b>Amaretto Sour</b><span>Amaretto, lemon, sugar</span></li>
+        <li><b>Chambord Sour</b><span>Raspberry liqueur, lemon, sugar</span></li>
       </ul></div>
       <div><h3>Mocktails</h3><ul>
         <li><b>Virgin Mojito</b><span>Lychee, passionfruit or piña colada</span></li>
         <li><b>Virgin Lychee Martini</b><span>Lychee, lime</span></li>
-        <li><b>Virgin Margarita</b><span>Lime, orange, agave</span></li>
-        <li><b>Spritz</b><span>Alcohol-free, a range of flavours</span></li>
+        <li><b>Virgin Margarita</b><span>Orange, agave, lime</span></li>
+        <li><b>Alcohol-Free Spritz</b><span>A range of flavours</span></li>
       </ul></div>
     </div>
   </section>
@@ -335,30 +330,30 @@ p,h1,h2,h3{margin:0}
     <div class="next">
       <h3>What happens next</h3>
       <ol>
-        <li>I reply with a few quick questions about your event.</li>
-        <li>You get a quote built around your budget.</li>
-        <li>A 50% non-refundable deposit locks in your date.</li>
-        <li>You pick your cocktails and I send you the shopping list.</li>
-        <li>On the day I set up, run the bar and pack down.</li>
+        <li>You'll receive a response within 24 hours with a few questions about your event.</li>
+        <li>A quote is prepared to suit your budget.</li>
+        <li>A 50% non-refundable deposit secures your date.</li>
+        <li>Choose your cocktails. You'll receive a tailored shopping list, or your alcohol order can be prepared for delivery.</li>
+        <li>On the day, everything is set up, served and packed down for you.</li>
       </ol>
     </div>
   </section>
 
   <section class="faq gut" id="faq" aria-label="Questions">
     <h2 class="huge">Questions</h2>
-    <details><summary>Do I buy the alcohol?</summary><p>Yes. Once you pick your cocktails I send you a shopping list, so you buy exactly what's needed and nothing goes to waste.</p></details>
-    <details><summary>What's included in every package?</summary><p>The bartender, all the cocktail gear, your menu and shopping list, ice and garnishes, plus setup and pack-down.</p></details>
-    <details><summary>Do you need a bar on site?</summary><p>For now, yes. A bar, kitchen bench or sturdy table works fine. Tell me what the venue has when you enquire and we'll sort the setup. Mobile bar packages for venues without a bar are coming soon.</p></details>
-    <details><summary>How does booking work?</summary><p>Send an enquiry, I reply with a few questions and a quote built around your budget. A 50% non-refundable deposit locks in your date.</p></details>
-    <details><summary>What about glassware?</summary><p>Real glass or polycarb. Polycarb is best for boats, pools and outdoor events. We'll work out what suits yours.</p></details>
-    <details><summary>Where do you work?</summary><p>Across the Gold Coast. Further afield is fine too, with travel quoted.</p></details>
-    <details><summary>Can non-drinkers join in?</summary><p>Yes. There are virgin mojitos in lychee, passionfruit or piña colada, a virgin lychee martini, a virgin margarita, and alcohol-free spritzes in a range of flavours.</p></details>
-    <details><summary>Who can be served?</summary><p>I'm RSA certified and alcohol is served to over 18s only.</p></details>
+    <details><summary>Who supplies the alcohol?</summary><p>Alcohol is supplied by the client. Once your cocktails are chosen, you'll receive a tailored shopping list. For convenience, your order can also be prepared as a ready-to-pay bottle shop delivery, sent straight to your event in your name, at no extra cost. An adult with ID must be present to accept the delivery. Mixers, juices and syrups can be sourced for you on request.</p></details>
+    <details><summary>What is included in each package?</summary><p>Every package includes a professional bartender, all cocktail equipment, a personalised menu and shopping list, ice and garnishes, and full setup and pack-down. Mixers and other non-alcoholic supplies can be added on request.</p></details>
+    <details><summary>Is a bar required on site?</summary><p>At this stage, yes. A bar, counter or sturdy table is all that's needed. Please let us know what your venue has when you enquire. Mobile bar packages for venues without a bar are coming soon.</p></details>
+    <details><summary>How does the booking process work?</summary><p>Submit an enquiry through the form and you'll receive a response within 24 hours, with a few questions about your event and a quote tailored to your budget. A 50% non-refundable deposit secures your date.</p></details>
+    <details><summary>Is glassware provided?</summary><p>Glassware is supplied by the client. Real glass suits most events, while polycarbonate is recommended for boats, pools and outdoor areas.</p></details>
+    <details><summary>Which areas are serviced?</summary><p>Pickled services the entire Gold Coast. Events outside the Gold Coast are welcome, with travel quoted separately.</p></details>
+    <details><summary>Are non-alcoholic options available?</summary><p>Yes. The menu includes virgin mojitos (lychee, passionfruit or piña colada), a virgin lychee martini, a virgin margarita and a range of alcohol-free spritzes.</p></details>
+    <details><summary>Who can be served alcohol?</summary><p>Alcohol is served to guests aged 18 and over only.</p></details>
   </section>
 
   <section class="him gut" id="him">
     <div class="portrait"><img src="portrait.jpg" alt="The bartender smiling and holding out a freshly poured beer"></div>
-    <p class="caps bio">I'm Reece Pickering, an RSA certified bartender on the Gold Coast. Weddings, birthdays, boat days and backyards. You buy the bottles off my shopping list, I run the bar</p>
+    <p class="caps bio">I'm Reece Pickering, a Gold Coast bartender who has served at weddings, birthdays, boat days and backyard parties. Every event gets the same care, from the first pour to the last</p>
 
     <div class="links">
       <a href="https://www.facebook.com/pickledbar" target="_blank" rel="noopener">Facebook <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
@@ -370,14 +365,14 @@ p,h1,h2,h3{margin:0}
     </div>
 
     <div class="end">
-      <img class="end-logo" src="logo-pickle.png" width="900" height="778" alt="Pickled">
-      <span>©2026 Pickled Private Bartending</span>
+      <img class="end-logo" src="logo-top.png" width="900" height="900" alt="Pickled">
+      <span>©2026 Pickled · Perfectly Poured, Unexpectedly Pickled</span>
       <a href="#top">Go back to top</a>
     </div>
   </section>
 </main>
 
-<p class="draft gut">RSA certified. Over 18s only.</p>
+<p class="draft gut">Over 18s only.</p>
 
 <script>
 // close the dot menu after a link is picked, or a tap anywhere else
@@ -431,8 +426,9 @@ form.addEventListener('submit', function(e){
     '6. What drinks would you like? Cocktails, mocktails, beer, wine, bubbles, spirits or soft drinks.',
     '7. Which cocktails from the menu do you like? Sticking to one or two spirits keeps your shopping list cheaper.',
     '8. Anything else I should know, like the theme, access, parking or stairs?',
-    '9. Best way to reach you: call, text or email?',
-    '10. How did you hear about Pickled?',
+    '9. Would you like your alcohol order set up as a ready-to-pay bottle shop delivery? It\'s free. If so, who will be at the venue to accept it? They\'ll need to be over 18 with ID.',
+    '10. Best way to reach you: call, text or email?',
+    '11. How did you hear about Pickled?',
     '',
     'Once I have these, I\'ll send your quote within 24 hours.',
     '',
