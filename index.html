@@ -166,6 +166,7 @@ p,h1,h2,h3{margin:0}
 .next li{counter-increment:n;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;font-size:17px;font-weight:500;line-height:1.35}
 .next li::before{content:counter(n);font-size:26px;font-weight:700;letter-spacing:-.04em;line-height:1}
 .form-msg{grid-column:1/-1;border:1.5px solid var(--line);padding:16px 18px;font-weight:600;text-transform:uppercase;letter-spacing:-.01em;font-size:15px;text-align:center}
+.form-msg a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:620px){.form{grid-template-columns:1fr}}
 
 /* why pickled */
@@ -393,6 +394,23 @@ var BOOKING_EMAIL = 'pickledbargc@outlook.com';
 // ---------------------------------------------------------------
 var form = document.getElementById('enquiry'), msg = document.getElementById('f-msg'), send = document.getElementById('f-send');
 function say(t){ msg.textContent = t; msg.hidden = false; }
+// Backup for when the form service fails. The words "call" and "message" in the
+// notice become links. Call rings the number shown on the page. Message opens the
+// customer's email app with their enquiry already filled in, so nothing is lost.
+function sayFailed(text, data){
+  var tel = document.querySelector('a[href^="tel:"]');
+  var lines = ['Booking enquiry from the website', ''];
+  Object.keys(data).forEach(function(k){ if (k.charAt(0) !== '_') lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + data[k]); });
+  var mail = 'mailto:' + BOOKING_EMAIL + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(lines.join('\r\n'));
+  msg.textContent = '';
+  text.split(/\b(call|message)\b/i).forEach(function(part){
+    var word = part.toLowerCase(), a;
+    if (word === 'call' && tel){ a = document.createElement('a'); a.href = tel.getAttribute('href'); a.title = tel.textContent; }
+    if (word === 'message'){ a = document.createElement('a'); a.href = mail; a.title = BOOKING_EMAIL; }
+    if (a){ a.textContent = part; msg.appendChild(a); } else msg.appendChild(document.createTextNode(part));
+  });
+  msg.hidden = false;
+}
 // tapping a package notes it on the enquiry
 document.querySelectorAll('.panel[data-pkg]').forEach(function(p){
   p.addEventListener('click', function(){ document.getElementById('f-pkg').value = p.querySelector('h3').textContent; });
@@ -439,12 +457,15 @@ form.addEventListener('submit', function(e){
     '0468 623 403'
   ].join('\n');
   send.disabled = true; say('Sending');
+  // give up after 20 seconds so nobody is left watching the sending notice
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 20000);
   fetch('https://formsubmit.co/ajax/' + encodeURIComponent(BOOKING_EMAIL), {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined
   }).then(function(r){ return r.json().then(function(j){ if (!r.ok || String(j.success) !== 'true') throw new Error(); }); })
     .then(function(){ form.reset(); document.getElementById('f-pkg').value = ''; say('Thanks. Your enquiry is sent and you will hear back soon'); })
-    .catch(function(){ say('That did not send. Please try again, or call or message instead'); })
-    .then(function(){ send.disabled = false; });
+    .catch(function(){ sayFailed('That did not send. Please try again, or call or message instead', data); })
+    .then(function(){ clearTimeout(timer); send.disabled = false; });
 });
 </script>
 </body>
