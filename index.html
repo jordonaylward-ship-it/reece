@@ -470,6 +470,98 @@ function sayFailed(text, data){
 document.querySelectorAll('.panel[data-pkg]').forEach(function(p){
   p.addEventListener('click', function(){ var n = p.querySelector('h3').textContent; document.getElementById('f-pkg').value = n; var s = document.getElementById('f-package'); if (s) { s.value = n; } });
 });
+// ---------------------------------------------------------------
+// FIRST ESTIMATE. Worked out when an enquiry is sent. The customer gets it in
+// their automatic email, and the same lines reach the bartender under Estimate.
+// Package and add-on prices are read off this page, so changing a price above
+// changes the estimate too. No estimate goes out, and the enquiry still sends
+// as normal, when the package has no price, a number can't be read, or the
+// event is over 100 guests or 12 hours.
+// ---------------------------------------------------------------
+// Garnishes, mixers and cups, from the supplies calculator. What the customer
+// pays, low and high, in tenths of a cent: mixers, juices and syrups per drink,
+// garnishes per drink, cups per cup. Each one is rounded up to the next $5.
+var SUPPLIES = [[520, 1170], [130, 390], [416, 585]];
+function supplies(guests, hours){
+  var drinks = guests * (hours + 1);          // 2 drinks each in the first hour, 1 an hour after
+  var cups = Math.ceil(drinks * 69 / 100);    // 60% of drinks go in cups, plus 15% spare
+  var lo = 0, hi = 0;
+  [drinks, drinks, cups].forEach(function(n, i){ lo += Math.ceil(n * SUPPLIES[i][0] / 5000) * 5; hi += Math.ceil(n * SUPPLIES[i][1] / 5000) * 5; });
+  return [lo, hi];
+}
+function estimate(data){
+  function num(t){ var m = String(t).replace(/,/g, '').match(/\d+(\.\d+)?/); return m && m[0] % 1 === 0 ? +m[0] : NaN; }   // whole dollars only
+  function money(n){ return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function count(n, word){ return n + ' ' + word + (n === 1 ? '' : 's'); }
+  function whole(v, most){ v = String(v || '').trim(); return /^\d+$/.test(v) && +v >= 1 && +v <= most ? +v : NaN; }
+  function extra(label){   // a row of the "Add to any package" list, found by the start of its name
+    var rows = document.querySelectorAll('.extras dl div'), i, dt, dd, small;
+    for (i = 0; i < rows.length; i++){
+      dt = rows[i].querySelector('dt'); dd = rows[i].querySelector('dd');
+      if (!dt || !dd || dt.textContent.trim().toLowerCase().indexOf(label) !== 0) continue;
+      small = dt.querySelector('small');
+      return { name: (small ? dt.textContent.replace(small.textContent, '') : dt.textContent).trim(), text: dd.textContent.trim(), price: num(dd.textContent), note: small ? small.textContent : '' };
+    }
+    return null;
+  }
+  // the package they picked, read off its panel
+  var pk = null;
+  document.querySelectorAll('.panel[data-pkg]').forEach(function(p){
+    var h3 = p.querySelector('h3'), price = p.querySelector('.price'), line = p.querySelector('p');
+    if (!h3 || !price || !line || h3.textContent.trim() !== data.Package) return;
+    var t = line.textContent, b = t.match(/(\d+)\s+bartenders?/i), h = t.match(/(\d+)\s+hours?/i), g = t.match(/up to\s+(\d+)\s+guests/i);
+    if (b && h && g && +b[1] > 0 && +h[1] > 0 && +g[1] > 0 && num(price.textContent) > 0) pk = { name: data.Package, staff: +b[1], hours: +h[1], guests: +g[1], price: num(price.textContent) };
+  });
+  if (!pk) return null;
+  var guests = whole(data.Guests, 100), hours = pk.hours, asked;
+  if (!(guests > 0)) return null;
+  if (String(data.Hours || '').trim()){ asked = whole(data.Hours, 12); if (!(asked > 0)) return null; hours = Math.max(hours, asked); }
+  if (hours > 12) return null;
+  var ticked = Array.prototype.map.call(form.querySelectorAll('input[name="Add-ons"]:checked'), function(c){ return c.value.toLowerCase(); }).join(' | ');
+  function wants(word){ return ticked.indexOf(word) >= 0; }
+
+  var lines = [], total = pk.price, range = [0, 0], plus = [];
+  lines.push(pk.name + ' with ' + count(pk.staff, 'bartender') + ' for ' + count(pk.hours, 'hour') + ', up to ' + pk.guests + ' guests: ' + money(pk.price) + '.');
+  // hours past the package
+  var hourRow = extra('extra hour'), more = hours - pk.hours;
+  if (more > 0){
+    if (!hourRow || !(hourRow.price > 0)) return null;
+    total += more * hourRow.price;
+    lines.push(more === 1 ? '1 extra hour: ' + money(hourRow.price) + '.' : more + ' extra hours at ' + money(hourRow.price) + ' each: ' + money(more * hourRow.price) + '.');
+  } else if (wants('extra hour') && hourRow && hourRow.price > 0) lines.push('Extra hours are ' + money(hourRow.price) + ' each.');
+  // bartenders past the package: needed for the guest numbers, or asked for
+  var staffRow = extra('extra bartender'), every = staffRow ? +((staffRow.note.match(/every\s+(\d+)\s+guests/i) || [])[1]) : NaN, need = pk.staff;
+  if (guests > pk.guests){ if (!(every > 0)) return null; need = Math.max(Math.ceil(guests / every), pk.staff + 1); }
+  var added = Math.max(need - pk.staff, wants('extra bartender') ? 1 : 0);
+  if (added > 0){
+    if (!staffRow || !(staffRow.price > 0) || !/hr|hour/i.test(staffRow.text)) return null;
+    total += added * hours * staffRow.price;
+    lines.push(count(added, 'extra bartender') + ' for ' + count(hours, 'hour') + ' at ' + money(staffRow.price) + ' an hour' + (added > 1 ? ' each' : '') + ': ' + money(added * hours * staffRow.price) + '.'
+      + (need > pk.staff ? ' This is needed for ' + guests + ' guests, at 1 bartender for every ' + every + ' guests.' : ''));
+  }
+  if (wants('garnish')){
+    range = supplies(guests, hours);
+    lines.push('Garnishes, mixers and cups for ' + count(guests, 'guest') + ' over ' + count(hours, 'hour') + ': ' + money(range[0]) + ' to ' + money(range[1]) + ', confirmed once your cocktails are chosen.');
+  }
+  // add-ons priced in words on the list above are shown in those words
+  ['personalised', 'alcohol order'].forEach(function(word){
+    var r = wants(word) && extra(word); if (!r) return;
+    if (/^\$[\d,]+$/.test(r.text) && r.price > 0) total += r.price;
+    else if (!/free/i.test(r.text)) plus.push('your ' + r.name.toLowerCase());
+    lines.push(r.name + ': ' + r.text.charAt(0).toLowerCase() + r.text.slice(1) + '.');
+  });
+  lines.push('Estimated total: ' + money(total + range[0]) + (range[1] > range[0] ? ' to ' + money(total + range[1]) : '') + (plus.length ? ', plus ' + plus.join(' and ') : '') + '.');
+  return lines;
+}
+function addEstimate(data){
+  var lines = null;
+  try { lines = estimate(data); } catch (e) {}   // an estimate must never stop an enquiry from sending
+  if (!lines) return;
+  data.Estimate = lines.join(' ');
+  var parts = String(data._autoresponse).split('\n\n');   // goes in after the greeting and the thanks line
+  parts.splice(Math.min(2, parts.length), 0, ['Here is your first estimate, based on your enquiry.'].concat(lines, ['This is an estimate only, not a final price.']).join('\n'));
+  data._autoresponse = parts.join('\n\n');
+}
 form.addEventListener('submit', function(e){
   e.preventDefault();
   var missing = Array.prototype.filter.call(form.querySelectorAll('[required]'), function(el){ return !el.value.trim() || !el.checkValidity(); });
@@ -505,6 +597,7 @@ form.addEventListener('submit', function(e){
     'Pickled Private Bartending',
     '0468 623 403'
   ].join('\n');
+  addEstimate(data);
   send.disabled = true; say('Sending');
   // give up after 20 seconds so nobody is left watching the sending notice
   var ctl = window.AbortController ? new AbortController() : null;
