@@ -2,10 +2,17 @@
 <html lang="en-AU">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pickled Private Bartending</title>
+<title>Pickled Private Bartending | Gold Coast</title>
 <meta name="description" content="A mobile bartender for hire on the Gold Coast. Three packages, from a three hour party to a five hour night. You buy the drinks, we bring the bar.">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="icon" type="image/png" href="logo-pickle.png">
+<link rel="apple-touch-icon" href="logo-pickle.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pickled Private Bartending | Gold Coast">
+<meta property="og:description" content="Gold Coast mobile bartender for birthdays, boat days, hens and bucks, work parties and weddings. You buy the drinks, I run the bar.">
+<meta property="og:url" content="https://jordonaylward-ship-it.github.io/reece/">
+<meta property="og:image" content="https://jordonaylward-ship-it.github.io/reece/pour-laughing.jpg">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
 <style>
@@ -77,21 +84,17 @@ p,h1,h2,h3{margin:0}
 .go{position:absolute;bottom:26px;left:max(24px,env(safe-area-inset-left,0px));display:inline-flex;align-items:center;gap:14px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:-.01em}
 .go svg{width:34px;height:12px;transition:transform .2s}
 .panel:hover .go svg{transform:translateX(6px)}
-/* panels 1 and 4 use his real photos. The rest are stand ins until more shots come in. */
+/* Basic and Classic use his real photos. The rest are stand ins until more shots come in. */
 .p1{--photo:url(pour-laughing.jpg) 42% 30%/cover no-repeat}
-.p2{--photo:radial-gradient(65% 55% at 30% 34%,#3f7a5c 0%,transparent 62%),radial-gradient(55% 60% at 84% 80%,#b7a04a 0%,transparent 60%),linear-gradient(155deg,#1f2c26,#0f1512)}
-.p3{--photo:radial-gradient(70% 55% at 68% 44%,#9a3340 0%,transparent 62%),radial-gradient(50% 55% at 16% 22%,#d07b54 0%,transparent 60%),linear-gradient(155deg,#32191d,#140b0d)}
 .p2{--photo:url(pour-tap.jpg) 62% 35%/cover no-repeat}
-.p1::after,.p2::after{background:rgba(0,0,0,.5)}
-.p1:hover::after,.p2:hover::after{background:rgba(0,0,0,.34)}
+.p1::after,.p2::after{background:rgba(0,0,0,.58)}
+.p1:hover::after,.p2:hover::after{background:rgba(0,0,0,.42)}
 @media (max-width:700px){.p1::before{background-position:6% 30%}}
 .p5{--photo:radial-gradient(70% 55% at 66% 30%,#8a8f96 0%,transparent 62%),radial-gradient(55% 60% at 20% 78%,#40525f 0%,transparent 62%),linear-gradient(155deg,#343a42,#12151a)}
-.p6{--photo:radial-gradient(70% 55% at 34% 36%,#d0672c 0%,transparent 62%),radial-gradient(55% 60% at 82% 82%,#7c2f5b 0%,transparent 62%),linear-gradient(155deg,#3a2118,#160c0a)}
 
 .panel ul{list-style:none;margin:clamp(14px,1.8vw,26px) 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:clamp(14px,1.5vw,20px);font-weight:500;letter-spacing:-.01em;max-width:34em;padding-bottom:56px}
 .panel li::before{content:"— "}
 .p3{--photo:radial-gradient(70% 55% at 68% 44%,#9a3340 0%,transparent 62%),radial-gradient(50% 55% at 16% 22%,#d07b54 0%,transparent 60%),linear-gradient(155deg,#32191d,#140b0d)}
-.p2::after{background:rgba(0,0,0,.5)}
 .p2 .tag{opacity:1;background:var(--pink);color:#fff;font-weight:700;padding:8px 14px}
 /* packages heading */
 .pk-head{text-align:center;padding-block:0 clamp(40px,5vw,70px)}
@@ -169,7 +172,7 @@ p,h1,h2,h3{margin:0}
 .form-msg{grid-column:1/-1;border:1.5px solid var(--line);padding:16px 18px;font-weight:600;text-transform:uppercase;letter-spacing:-.01em;font-size:15px;text-align:center}
 @media (max-width:620px){.form{grid-template-columns:1fr}}
 
-/* bar tab comparison */
+/* why pickled */
 .maths{text-align:center;padding-block:clamp(90px,12vw,170px) 0}
 .maths h2{font-size:clamp(46px,10vw,150px)}
 .maths .caps{font-size:clamp(15px,1.8vw,22px);margin:14px auto 0;max-width:30em}
@@ -187,7 +190,9 @@ p,h1,h2,h3{margin:0}
 .links a{font-size:clamp(24px,3.4vw,46px);font-weight:600;text-transform:uppercase;letter-spacing:-.04em;line-height:1;display:inline-flex;align-items:center;gap:6px}
 .links svg{width:.62em;height:.62em;transition:transform .2s}
 .links a:hover svg{transform:translate(3px,-3px)}
-.reach{margin-top:clamp(44px,6vw,80px);display:flex;flex-direction:column;gap:6px;font-size:clamp(15px,1.6vw,20px);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;color:var(--grey);user-select:all}
+.reach{margin-top:clamp(44px,6vw,80px);display:flex;flex-direction:column;gap:6px;font-size:clamp(15px,1.6vw,20px);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;color:var(--grey)}
+.reach a{padding:6px 0}
+.reach a:hover{color:var(--pink)}
 .end{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2vw,26px);margin-top:clamp(40px,5vw,64px);font-size:clamp(20px,2.6vw,34px);font-weight:600;text-transform:uppercase;letter-spacing:-.04em}
 .draft{text-align:center;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;color:var(--grey);padding-block:0 28px}
 </style>
@@ -228,23 +233,23 @@ p,h1,h2,h3{margin:0}
       <h2 class="huge">Bartender hire</h2>
       <p class="caps">You provide the bar or a bench, I bring everything else</p>
     </div>
-    <a class="panel p1 gut" href="#enquiry" data-pkg="0">
+    <a class="panel p1 gut" href="#book" data-pkg="0">
       <h3 class="huge">Basic</h3>
       <p>1 bartender · 3 hours · up to 25 guests · up to 4 cocktails · ice and garnishes included · <span class="price">$350</span></p>
       <span class="go">Book Basic <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
-    <a class="panel p2 gut" href="#enquiry" data-pkg="1">
+    <a class="panel p2 gut" href="#book" data-pkg="1">
       <span class="tag">Recommended</span>
       <h3 class="huge">Classic</h3>
       <p>1 bartender · 4 hours · up to 25 guests · up to 4 cocktails · ice and garnishes included · <span class="price">$450</span></p>
       <span class="go">Book Classic <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
-    <a class="panel p3 gut" href="#enquiry" data-pkg="2">
+    <a class="panel p3 gut" href="#book" data-pkg="2">
       <h3 class="huge">Premium</h3>
       <p>2 bartenders · 5 hours · up to 50 guests · up to 4 cocktails plus your own signature cocktail · ice and garnishes included · <span class="price">$1,195</span></p>
       <span class="go">Book Premium <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span>
     </a>
-    <a class="panel p5 gut" href="#enquiry" data-pkg="3">
+    <a class="panel p5 gut" href="#book" data-pkg="3">
       <span class="tag">Coming soon</span>
       <h3 class="huge">Mobile bar</h3>
       <p>Full mobile bar setups for venues without a bar. Ask to be notified when they launch</p>
@@ -258,7 +263,7 @@ p,h1,h2,h3{margin:0}
       <div><dt>Extra hour · $125</dt><dd>Keep the bar open longer than your package allows.</dd></div>
       <div><dt>Extra bartender · $130 an hour</dt><dd>For bigger groups. You'll need 1 bartender for every 25 guests.</dd></div>
     </dl>
-    <p>A 50% deposit locks in your date.</p>
+    <p>A 50% non-refundable deposit locks in your date.</p>
   </section>
 
   <section class="maths gut" id="maths" aria-label="Why choose Pickled">
@@ -318,7 +323,7 @@ p,h1,h2,h3{margin:0}
       <label for="f-name">Your name <span class="req">*</span><input id="f-name" name="Name" type="text" autocomplete="name" required></label>
       <label for="f-phone">Phone <span class="req">*</span><input id="f-phone" name="Phone" type="tel" autocomplete="tel" placeholder="04" required></label>
       <label class="full" for="f-email">Email <span class="req">*</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
-      <label class="full" for="f-budget">Budget in mind <span class="req">*</span><input id="f-budget" name="Budget" type="text" inputmode="numeric" placeholder="$" required></label>
+      <label class="full" for="f-budget">Budget in mind <span class="req">*</span><input id="f-budget" name="Budget" type="text" placeholder="$" required></label>
       <label class="full" for="f-notes">Tell me about your event<textarea id="f-notes" name="Message" placeholder="The occasion, where it is, cocktails you like"></textarea></label>
       <input type="hidden" id="f-pkg" name="Package they tapped">
       <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -360,8 +365,8 @@ p,h1,h2,h3{margin:0}
     </div>
 
     <div class="reach" id="reach">
-      <span>pickledbargc@outlook.com</span>
-      <span>0468 623 403</span>
+      <a href="mailto:pickledbargc@outlook.com">pickledbargc@outlook.com</a>
+      <a href="tel:+61468623403">0468 623 403</a>
     </div>
 
     <div class="end">
@@ -375,10 +380,15 @@ p,h1,h2,h3{margin:0}
 <p class="draft gut">RSA certified. Over 18s only.</p>
 
 <script>
-// close the dot menu after a link is picked
-document.querySelectorAll('.menu nav a').forEach(function(a){
-  a.addEventListener('click',function(){a.closest('details').removeAttribute('open')});
+// close the dot menu after a link is picked, or a tap anywhere else
+var menu = document.querySelector('.menu');
+menu.querySelectorAll('nav a').forEach(function(a){
+  a.addEventListener('click',function(){menu.removeAttribute('open')});
 });
+document.addEventListener('click',function(e){ if (!menu.contains(e.target)) menu.removeAttribute('open'); });
+document.addEventListener('keydown',function(e){ if (e.key === 'Escape') menu.removeAttribute('open'); });
+// no booking dates in the past
+(function(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); document.getElementById('f-date').min = d.toISOString().slice(0,10); })();
 // ---------------------------------------------------------------
 // BOOKING FORM. Put the bartender's email between the quotes below.
 // Enquiries are emailed to it through formsubmit.co, which is free.
@@ -435,7 +445,7 @@ form.addEventListener('submit', function(e){
   fetch('https://formsubmit.co/ajax/' + encodeURIComponent(BOOKING_EMAIL), {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
   }).then(function(r){ return r.json().then(function(j){ if (!r.ok || String(j.success) !== 'true') throw new Error(); }); })
-    .then(function(){ form.reset(); say('Thanks. Your enquiry is sent and you will hear back soon'); })
+    .then(function(){ form.reset(); document.getElementById('f-pkg').value = ''; say('Thanks. Your enquiry is sent and you will hear back soon'); })
     .catch(function(){ say('That did not send. Please try again, or call or message instead'); })
     .then(function(){ send.disabled = false; });
 });
