@@ -622,5 +622,78 @@ form.addEventListener('submit', function(e){
     .then(function(){ clearTimeout(timer); send.disabled = false; });
 });
 </script>
+<!-- stats -->
+<script>
+// Visitor stats for the owner's dashboard at /dashboard.html, counted by GoatCounter.
+// Free, no cookies, no names or emails sent. Only runs on the real site, and not
+// on a phone where "Don't count my visits" was switched on in the dashboard.
+(function(){
+  var host = location.hostname.replace(/^www\./, '');
+  try { if (localStorage.getItem('pickled-skip-stats') === '1') return; } catch (e) {}
+  if (host !== 'pickledbargc.com.au') return;
+  var q = [];
+  function ev(path, title){
+    path = String(path).toLowerCase().replace(/&amp;|&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+    var hit = { path: path, title: title || path, event: true };
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(hit); else q.push(hit);
+  }
+  var gc = document.createElement('script');
+  gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
+  gc.setAttribute('data-goatcounter', 'https://pickledbargc.goatcounter.com/count');
+  gc.onload = function(){ var t = setInterval(function(){ if (window.goatcounter && window.goatcounter.count){ clearInterval(t); q.splice(0).forEach(function(h){ window.goatcounter.count(h); }); } }, 300); };
+  document.head.appendChild(gc);
+
+  // taps on call, email, socials, package panels and the book buttons
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a'); if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) ev('tap-call', 'Tapped call');
+    else if (href.indexOf('mailto:') === 0) ev('tap-email', 'Tapped email');
+    else if (/facebook\.com/.test(href)) ev('tap-facebook', 'Opened Facebook');
+    else if (/instagram\.com/.test(href)) ev('tap-instagram', 'Opened Instagram');
+    else if (a.hasAttribute('data-pkg')){ var h3 = a.querySelector('h3'); ev('package-' + (h3 ? h3.textContent : a.getAttribute('data-pkg')), 'Tapped package ' + (h3 ? h3.textContent.trim() : '')); }
+    else if (href === '#book') ev('tap-book', 'Tapped a book button');
+  }, true);
+
+  // cocktail menu groups and FAQ questions opened
+  document.querySelectorAll('.drink-grid details, .faq details').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (!d.open) return;
+      var s = d.querySelector('summary'); var t = s ? s.textContent.trim() : '';
+      if (d.closest('.faq')) ev('faq-' + t, 'Opened FAQ: ' + t); else ev('menu-' + t, 'Opened menu: ' + t);
+    });
+  });
+
+  // how far down people get
+  if (window.IntersectionObserver){
+    var seen = {};
+    var io = new IntersectionObserver(function(list){ list.forEach(function(x){
+      var id = x.target.id; if (!x.isIntersecting || seen[id]) return; seen[id] = 1; ev('saw-' + id, 'Scrolled to ' + id);
+    }); }, { threshold: 0.25 });
+    ['packages', 'drinks', 'book', 'faq', 'him'].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  // the booking form: started, sent, or failed, with the choices made but nothing personal
+  var form = document.getElementById('enquiry'), msg = document.getElementById('f-msg');
+  if (!form || !msg) return;
+  var started = false, picked = null;
+  form.addEventListener('input', function(){ if (!started){ started = true; ev('form-started', 'Started the booking form'); } });
+  form.addEventListener('submit', function(){
+    function v(n){ var el = form.elements[n]; return el && el.value ? el.value : ''; }
+    var g = parseInt(v('Guests'), 10);
+    picked = { package: v('Package'), occasion: v('Occasion'), budget: v('Budget'), heard: v('Heard about us'),
+      guests: !g ? '' : g <= 25 ? 'up to 25' : g <= 50 ? '26 to 50' : '51 plus' };
+  }, true);
+  new MutationObserver(function(){
+    var t = msg.textContent || '';
+    if (/enquiry is sent/i.test(t) && picked){
+      ev('enquiry-sent', 'Enquiry sent');
+      Object.keys(picked).forEach(function(k){ if (picked[k]) ev('enquiry-' + k + '-' + picked[k], 'Enquiry ' + k + ': ' + picked[k]); });
+      picked = null;
+    } else if (/did not send/i.test(t)) ev('enquiry-failed', 'Enquiry failed to send');
+  }).observe(msg, { childList: true, characterData: true, subtree: true });
+})();
+</script>
+<!-- /stats -->
 </body>
 </html>

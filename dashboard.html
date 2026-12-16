@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en-AU">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Pickled dashboard</title>
+<link rel="icon" type="image/png" href="logo-pickle.png">
+<link rel="apple-touch-icon" href="logo-pickle.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<!--
+  Owner dashboard for pickledbargc.com.au. Not linked from the site and hidden from Google.
+
+  How the lock works: GitHub Pages can't do server passwords, so the lock is in the page.
+  The password is never stored in this file, only a check value made from it. The
+  GoatCounter key that reads the stats is kept encrypted with the password, so someone
+  who finds this page can't read the stats without the password.
+
+  Stats come from GoatCounter, code pickledbargc, read straight from its API in the browser.
+  The site sends them through the stats block near the end of index.html.
+-->
+<style>
+:root{--bg:#fff;--ink:#151515;--grey:#6f6f6f;--soft:#f3f3f1;--line:#151515;--good:#1d7a3a;--bad:#b3261e;
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.35}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(18px,env(safe-area-inset-left,0px)) 60px}
+.huge{font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.9}
+button,input{font:inherit}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink)}
+input[type=password],input[type=text]{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:14px;font-size:17px;background:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* lock screen */
+.lock{min-height:90vh;display:grid;place-items:center;text-align:center}
+.lock form{width:min(360px,100%);display:grid;gap:14px}
+.lock img{width:120px;margin:0 auto}
+.lock .huge{font-size:44px}
+.err{color:var(--bad);font-weight:600;min-height:1.3em}
+.tick{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--grey);font-size:15px}
+
+/* top bar */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.bar .huge{font-size:clamp(34px,7vw,60px)}
+.ranges{display:flex;flex-wrap:wrap;gap:6px}
+.ranges button{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}
+.ranges button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sub{color:var(--grey);font-size:14px}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0 26px}
+.tile{background:var(--soft);border-radius:18px;padding:16px}
+.tile b{display:block;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.tile small{display:block;color:var(--grey);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{border:1.5px solid var(--ink);border-radius:18px;padding:18px}
+.card h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+.card.wide{grid-column:1/-1}
+.note{color:var(--grey);font-size:14px;margin-top:10px}
+
+/* lists with bars */
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:15px}
+.row .fill{grid-column:1/-1;height:6px;background:var(--soft);border-radius:99px;overflow:hidden}
+.row .fill i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.row b{font-variant-numeric:tabular-nums}
+.empty{color:var(--grey);font-size:15px}
+
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:2px;height:160px;border-bottom:1.5px solid var(--ink);padding-top:18px}
+.chart div{flex:1;background:var(--ink);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart div:hover{background:var(--grey)}
+.axis{display:flex;justify-content:space-between;color:var(--grey);font-size:12px;margin-top:6px}
+.peek{font-size:14px;margin-top:8px;min-height:1.3em}
+
+/* funnel */
+.funnel{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+.step .fill{grid-column:1/-1;height:26px;background:var(--soft);border-radius:8px;overflow:hidden}
+.step .fill i{display:block;height:100%;background:var(--ink)}
+
+/* insights and health */
+ul.tips{margin:0;padding-left:20px;display:grid;gap:8px}
+.health{display:grid;gap:10px}
+.health div{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--grey);margin-top:4px}
+.dot.ok{background:var(--good)}.dot.no{background:var(--bad)}
+.setup ol{margin:8px 0 14px;padding-left:20px;display:grid;gap:8px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:26px}
+.switch{display:flex;gap:8px;align-items:center;font-size:15px}
+.loading{opacity:.45;transition:opacity .2s}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<section class="lock" id="lock">
+  <form id="lock-form" autocomplete="on">
+    <img src="logo-pickle.png" alt="">
+    <h1 class="huge">Pickled dashboard</h1>
+    <input type="text" name="username" value="pickled" autocomplete="username" hidden>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+    <label class="tick"><input type="checkbox" id="remember" checked> Keep me signed in on this phone</label>
+    <button class="btn" type="submit">Open</button>
+    <p class="err" id="lock-err" role="alert"></p>
+  </form>
+</section>
+
+<section id="dash" hidden>
+  <div class="bar">
+    <div>
+      <h1 class="huge">How the site is going</h1>
+      <p class="sub" id="updated">pickledbargc.com.au</p>
+    </div>
+    <div class="ranges" id="ranges" role="group" aria-label="Time period">
+      <button data-days="0">Today</button>
+      <button data-days="7" aria-pressed="true">7 days</button>
+      <button data-days="30">30 days</button>
+      <button data-days="90">90 days</button>
+      <button data-days="365">12 months</button>
+    </div>
+  </div>
+
+  <div class="card setup" id="setup" hidden>
+    <h2>Turn on the visitor stats</h2>
+    <p>The site is ready to count visitors. It just needs a free GoatCounter account to send them to. Takes about 3 minutes, once.</p>
+    <ol>
+      <li>Go to <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener"><b>goatcounter.com/signup</b></a></li>
+      <li>For <b>Code</b> type <b>pickledbargc</b> exactly. Use your own email and a password you'll remember.</li>
+      <li>Once in, tap <b>Settings</b>, then <b>API</b>, then <b>New API token</b>. Name it dashboard, tick <b>Read statistics</b> and save.</li>
+      <li>Copy the long token it shows and paste it below.</li>
+    </ol>
+    <form id="token-form" style="display:grid;gap:10px">
+      <input type="text" id="token" placeholder="Paste the GoatCounter token here" autocomplete="off" spellcheck="false" aria-label="GoatCounter token">
+      <button class="btn" type="submit">Connect</button>
+      <p class="err" id="token-err" role="alert"></p>
+    </form>
+    <p class="note">The token gets locked with the dashboard password and saved on this phone only. Do it once on each phone or computer you use.</p>
+  </div>
+
+  <div id="stats">
+    <div class="tiles" id="tiles"></div>
+
+    <div class="grid">
+      <div class="card wide">
+        <h2>Visitors each day</h2>
+        <div class="chart" id="chart" aria-label="Visitors per day chart"></div>
+        <div class="axis"><span id="ax-start"></span><span id="ax-end"></span></div>
+        <p class="peek" id="peek">Tap a bar to see that day</p>
+      </div>
+
+      <div class="card">
+        <h2>Worth knowing</h2>
+        <ul class="tips" id="tips"></ul>
+      </div>
+
+      <div class="card">
+        <h2>From visit to enquiry</h2>
+        <div class="funnel" id="funnel"></div>
+        <p class="note">Counted per visitor. Shows where people drop off on the way to booking.</p>
+      </div>
+
+      <div class="card">
+        <h2>Where visitors come from</h2>
+        <div class="rows" id="refs"></div>
+      </div>
+
+      <div class="card">
+        <h2>Phone or computer</h2>
+        <div class="rows" id="sizes"></div>
+      </div>
+
+      <div class="card">
+        <h2>Where they are</h2>
+        <div class="rows" id="locs"></div>
+      </div>
+
+      <div class="card">
+        <h2>Packages tapped</h2>
+        <div class="rows" id="pkgs"></div>
+      </div>
+
+      <div class="card">
+        <h2>Enquiries sent</h2>
+        <div class="rows" id="enq"></div>
+        <p class="note">From the booking form. No names or contact details are kept here, those are in the Pickled inbox.</p>
+      </div>
+
+      <div class="card">
+        <h2>What people tap</h2>
+        <div class="rows" id="taps"></div>
+      </div>
+
+      <div class="card">
+        <h2>Cocktail menu and FAQ opened</h2>
+        <div class="rows" id="opens"></div>
+      </div>
+
+      <div class="card">
+        <h2>Site health</h2>
+        <div class="health" id="health"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <label class="switch"><input type="checkbox" id="skipme"> Don't count my own visits on this phone</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn ghost" href="https://pickledbargc.goatcounter.com" target="_blank" rel="noopener">Full stats on GoatCounter</a>
+      <button class="btn ghost" id="forget">Sign out</button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+// ---- settings
+var GC = 'https://pickledbargc.goatcounter.com';
+var REPO = 'jordonaylward-ship-it/reece';
+var CHECK = { salt: 'nHZCAN8mkI6fsT4/B/IBXw==', value: 'i8fuFPMi+g8UjfflFuUDIiDIt+JlJczSjAOJ1wjBtYI=' };  // made from the password, not the password
+var KEY_SALT = 'NOSgpWKGIIogLRjWnoUMyg==';
+var LOCKED_TOKEN = null;   // optional: {iv, data} token locked with the password, so it works on any phone without pasting
+var ROUNDS = 150000;
+
+var $ = function(id){ return document.getElementById(id); };
+var enc = new TextEncoder(), dec = new TextDecoder();
+function b64(buf){ return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))); }
+function unb64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; }); }
+function store(k, v){ try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function load(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+// ---- the lock
+var aesKey = null, token = null;
+function bits(pw, salt){
+  return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits', 'deriveKey']).then(function(base){
+    return Promise.all([
+      crypto.subtle.deriveBits({ name: 'PBKDF2', salt: unb64(CHECK.salt), iterations: ROUNDS, hash: 'SHA-256' }, base, 256),
+      crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb64(KEY_SALT), iterations: ROUNDS, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])
+    ]);
+  });
+}
+function unlock(pw, remember){
+  return bits(pw).then(function(r){
+    if (b64(r[0]) !== CHECK.value) throw new Error('Wrong password');
+    aesKey = r[1];
+    if (remember) store('pickled-dash-pw', pw); else sessionStorage.setItem('pickled-dash-pw', pw);
+    return readToken();
+  });
+}
+function lockText(obj){ return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(obj.iv) }, aesKey, unb64(obj.data)).then(function(b){ return dec.decode(b); }); }
+function readToken(){
+  var saved = load('pickled-dash-token');
+  var obj = saved ? JSON.parse(saved) : LOCKED_TOKEN;
+  if (!obj) return Promise.resolve(null);
+  return lockText(obj).then(function(t){ token = t; return t; }, function(){ store('pickled-dash-token', null); return null; });
+}
+function saveToken(t){
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, aesKey, enc.encode(t)).then(function(c){
+    store('pickled-dash-token', JSON.stringify({ iv: b64(iv), data: b64(c) }));
+    token = t;
+  });
+}
+
+$('lock-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  $('lock-err').textContent = 'Checking';
+  unlock($('pw').value, $('remember').checked).then(open, function(){ $('lock-err').textContent = 'That password is not right'; });
+});
+$('forget').addEventListener('click', function(){
+  store('pickled-dash-pw', null); sessionStorage.removeItem('pickled-dash-pw');
+  location.reload();
+});
+
+function open(){
+  $('lock').hidden = true; $('dash').hidden = false;
+  if (load('pickled-skip-stats') === null) store('pickled-skip-stats', '1');   // owners' own visits aren't counted by default
+  $('skipme').checked = load('pickled-skip-stats') === '1';
+  health();
+  if (!token){ $('setup').hidden = false; $('stats').hidden = true; return; }
+  $('setup').hidden = true; $('stats').hidden = false;
+  refresh();
+}
+$('skipme').addEventListener('change', function(){ store('pickled-skip-stats', this.checked ? '1' : '0'); });
+
+$('token-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var t = $('token').value.trim();
+  if (!t){ $('token-err').textContent = 'Paste the token first'; return; }
+  $('token-err').textContent = 'Checking';
+  token = t;
+  api('/api/v0/stats/total', {}).then(function(){
+    return saveToken(t);
+  }).then(function(){ $('token-err').textContent = ''; $('token').value = ''; open(); }, function(err){
+    token = null; $('token-err').textContent = err && err.message === 'auth' ? 'GoatCounter did not accept that token. Check you ticked Read statistics.' : 'Could not reach GoatCounter. Check the code is pickledbargc and try again.';
+  });
+});
+
+// ---- GoatCounter
+var wait = Promise.resolve();
+function api(path, q){
+  var url = GC + path + '?' + Object.keys(q).map(function(k){ return k + '=' + encodeURIComponent(q[k]); }).join('&');
+  var go = function(){
+    return fetch(url, { headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } }).then(function(r){
+      if (r.status === 401 || r.status === 403) throw new Error('auth');
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    });
+  };
+  // GoatCounter allows 4 requests a second, so space them out
+  var p = wait.then(go); wait = p.catch(function(){}).then(function(){ return new Promise(function(res){ setTimeout(res, 280); }); });
+  return p;
+}
+
+var days = 7;
+document.querySelectorAll('#ranges button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#ranges button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    days = +b.getAttribute('data-days'); refresh();
+  });
+});
+
+function iso(d){ return d.toISOString().replace(/\.\d+Z$/, 'Z'); }
+function range(n){
+  var end = new Date(); end.setMinutes(59, 59, 0);
+  var start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (n ? n - 1 : 0));
+  return { start: iso(start), end: iso(end) };
+}
+
+var busy = 0;
+function refresh(){
+  if (!token) return;
+  var r = range(days), mine = ++busy;
+  $('stats').classList.add('loading');
+  var q = { start: r.start, end: r.end };
+  Promise.all([
+    api('/api/v0/stats/total', q),
+    api('/api/v0/stats/hits', { start: r.start, end: r.end, limit: 100 }),
+    api('/api/v0/stats/toprefs', { start: r.start, end: r.end, limit: 8 }),
+    api('/api/v0/stats/sizes', q),
+    api('/api/v0/stats/locations', { start: r.start, end: r.end, limit: 6 })
+  ]).then(function(res){
+    if (mine !== busy) return;
+    draw(res[0], res[1], res[2], res[3], res[4]);
+    $('updated').textContent = 'pickledbargc.com.au · updated ' + new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
+  }).catch(function(err){
+    if (err && err.message === 'auth'){ store('pickled-dash-token', null); token = null; open(); $('token-err').textContent = 'The saved token stopped working. Make a new one and paste it in.'; return; }
+    $('updated').textContent = 'Could not load the stats just now. Pull down to try again.';
+  }).then(function(){ if (mine === busy) $('stats').classList.remove('loading'); });
+}
+
+// ---- drawing
+function n(x){ return (x || 0).toLocaleString('en-AU'); }
+function pct(a, b){ return b ? Math.round(a / b * 100) + '%' : '0%'; }
+function rows(el, list, total){
+  if (!list.length){ el.innerHTML = '<p class="empty">Nothing yet for this period</p>'; return; }
+  var max = total || Math.max.apply(null, list.map(function(x){ return x.count; }));
+  el.innerHTML = list.map(function(x){
+    return '<div class="row"><span>' + esc(x.name) + '</span><b>' + n(x.count) + '</b><span class="fill"><i style="width:' + Math.max(2, Math.round(x.count / (max || 1) * 100)) + '%"></i></span></div>';
+  }).join('');
+}
+function tidy(s){ return s.replace(/-/g, ' ').replace(/\b\w/, function(c){ return c.toUpperCase(); }); }
+
+function draw(total, hits, refs, sizes, locs){
+  var ev = {}, views = 0;
+  (hits.hits || []).forEach(function(h){
+    if (h.event) ev[h.path] = { count: h.count, title: h.title || h.path };
+    else views += h.count;
+  });
+  function e(p){ return ev[p] ? ev[p].count : 0; }
+  function group(prefix, strip){
+    return Object.keys(ev).filter(function(p){ return p.indexOf(prefix) === 0; })
+      .map(function(p){ var t = ev[p].title; return { name: strip ? t.replace(strip, '') : tidy(p.slice(prefix.length)), count: ev[p].count }; })
+      .sort(function(a, b){ return b.count - a.count; });
+  }
+
+  var visitors = Math.max(0, (total.total || 0) - (total.total_events || 0));
+  var sent = e('enquiry-sent'), started = e('form-started'), calls = e('tap-call'), emails = e('tap-email');
+
+  $('tiles').innerHTML = [
+    ['Visitors', n(visitors), days ? 'last ' + days + ' days' : 'today'],
+    ['Enquiries sent', n(sent), 'through the booking form'],
+    ['Enquiry rate', pct(sent, visitors), 'of visitors sent one'],
+    ['Calls and emails', n(calls + emails), n(calls) + ' call taps, ' + n(emails) + ' email taps'],
+    ['Started form', n(started), n(Math.max(0, started - sent)) + ' did not send it']
+  ].map(function(t){ return '<div class="tile"><span>' + t[0] + '</span><b>' + t[1] + '</b><small>' + t[2] + '</small></div>'; }).join('');
+
+  // chart: days, or weeks when the period is long
+  var pts = (total.stats || []).map(function(s){ return { day: s.day, v: s.daily || 0 }; });
+  if (days === 0 && total.stats && total.stats[0] && total.stats[0].hourly){
+    pts = total.stats[0].hourly.map(function(v, i){ return { day: i + ':00', v: v }; });
+  } else if (pts.length > 92){
+    var wk = []; pts.forEach(function(p, i){ if (i % 7 === 0) wk.push({ day: 'Week of ' + p.day, v: 0 }); wk[wk.length - 1].v += p.v; }); pts = wk;
+  }
+  var top = Math.max.apply(null, pts.map(function(p){ return p.v; }).concat([1]));
+  $('chart').innerHTML = pts.map(function(p, i){ return '<div data-i="' + i + '" title="' + esc(p.day) + ': ' + p.v + '" style="height:' + (p.v / top * 100) + '%"></div>'; }).join('');
+  $('chart').onclick = function(ev2){ var i = ev2.target.getAttribute('data-i'); if (i !== null){ var p = pts[+i]; $('peek').textContent = nice(p.day) + ': ' + n(p.v) + ' visitors'; } };
+  $('ax-start').textContent = pts.length ? nice(pts[0].day) : ''; $('ax-end').textContent = pts.length ? nice(pts[pts.length - 1].day) : '';
+  $('peek').textContent = 'Tap a bar to see that day';
+
+  // funnel
+  var steps = [['Visited', visitors], ['Saw the packages', e('saw-packages')], ['Reached the booking form', e('saw-book')], ['Started the form', started], ['Sent an enquiry', sent]];
+  $('funnel').innerHTML = steps.map(function(s){
+    return '<div class="step"><span>' + s[0] + '</span><b>' + n(s[1]) + '</b><span class="fill"><i style="width:' + (visitors ? Math.min(100, s[1] / visitors * 100) : 0) + '%"></i></span></div>';
+  }).join('');
+
+  var refList = (refs.stats || []).map(function(r){ return { name: r.name === '' || /no data|^\(/i.test(r.name) ? 'Typed it in, or a link in an app' : r.name, count: r.count }; });
+  rows($('refs'), refList);
+  var sizeList = (sizes.stats || []).map(function(s){ return { name: s.name || 'Unknown', count: s.count }; });
+  rows($('sizes'), sizeList);
+  rows($('locs'), (locs.stats || []).map(function(s){ return { name: s.name || 'Unknown', count: s.count }; }));
+  rows($('pkgs'), group('package-', 'Tapped package '));
+
+  var enq = Object.keys(ev).filter(function(p){ return /^enquiry-(package|occasion|budget|guests|heard)-/.test(p); })
+    .map(function(p){ return { name: ev[p].title.replace(/^Enquiry heard: /, 'Heard about us: ').replace(/^Enquiry (\w)/, function(m, c){ return c.toUpperCase(); }), count: ev[p].count }; })
+    .sort(function(a, b){ return a.name < b.name ? -1 : 1; });
+  if (e('enquiry-failed')) enq.push({ name: 'Failed to send, they saw the call or message backup', count: e('enquiry-failed') });
+  rows($('enq'), enq, sent || null);
+
+  rows($('taps'), [
+    { name: 'Book buttons', count: e('tap-book') }, { name: 'Call', count: calls }, { name: 'Email', count: emails },
+    { name: 'Facebook', count: e('tap-facebook') }, { name: 'Instagram', count: e('tap-instagram') }
+  ].filter(function(x){ return x.count; }).sort(function(a, b){ return b.count - a.count; }));
+  rows($('opens'), group('menu-', 'Opened menu: ').concat(group('faq-', 'Opened FAQ: ')).sort(function(a, b){ return b.count - a.count; }).slice(0, 12));
+
+  // plain English tips
+  var tips = [];
+  if (!visitors) tips.push('No visitors counted yet for this period. Counting started when the stats were turned on, so give it a few days.');
+  else {
+    if (refList[0]) tips.push('Most visitors come from <b>' + esc(refList[0].name) + '</b>.');
+    var phones = sizeList.filter(function(s){ return /phone/i.test(s.name); }).reduce(function(a, s){ return a + s.count; }, 0);
+    var allSizes = sizeList.reduce(function(a, s){ return a + s.count; }, 0);
+    if (allSizes) tips.push(pct(phones, allSizes) + ' are on a phone, so check changes on a phone first.');
+    if (started > sent) tips.push(n(started - sent) + ' started the booking form but didn\'t send it. A shorter form or a quick call button near it could win some back.');
+    if (visitors && e('saw-packages') && e('saw-book') < e('saw-packages') / 2) tips.push('Lots see the packages but fewer scroll down to the booking form.');
+    var best = pts.slice().sort(function(a, b){ return b.v - a.v; })[0];
+    if (best && best.v && days !== 0) tips.push('Busiest: ' + nice(best.day) + ' with ' + n(best.v) + ' visitors. Worth matching to when posts went up.');
+    var pk = group('package-', 'Tapped package ')[0];
+    if (pk) tips.push('Most tapped package: <b>' + esc(pk.name) + '</b>.');
+    if (sent) tips.push(n(sent) + ' enquir' + (sent === 1 ? 'y' : 'ies') + ' sent. Check each one reached the Pickled inbox.');
+  }
+  $('tips').innerHTML = tips.map(function(t){ return '<li>' + t + '</li>'; }).join('');
+}
+function nice(d){
+  if (!/^\d{4}-\d\d-\d\d$/.test(d)) return d.replace(/^Week of (\d{4}-\d\d-\d\d)$/, function(m, x){ return 'Week of ' + nice(x); });
+  return new Date(d + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+// ---- site health, works even before stats are on
+function health(){
+  var out = [];
+  function put(state, text){ out.push('<div><span class="dot ' + state + '"></span><span>' + text + '</span></div>'); $('health').innerHTML = out.join(''); }
+  put(location.protocol === 'https:' ? 'ok' : 'no', location.protocol === 'https:' ? 'Secure padlock is on' : 'This page is not on the secure address');
+  var t0 = performance.now();
+  fetch('./?check=' + Date.now(), { cache: 'no-store' }).then(function(r){
+    var ms = Math.round(performance.now() - t0);
+    put(r.ok ? 'ok' : 'no', r.ok ? 'Site is up. Loaded in ' + (ms / 1000).toFixed(1) + ' seconds just now' : 'Site answered with an error ' + r.status);
+    return r.text();
+  }).then(function(html){
+    if (!html) return;
+    put(/formsubmit\.co/.test(html) ? 'ok' : 'no', /formsubmit\.co/.test(html) ? 'Booking form is wired to the Pickled inbox' : 'Booking form looks unplugged, check it');
+    put(/<!-- stats -->/.test(html) ? 'ok' : 'no', /<!-- stats -->/.test(html) ? 'Visitor counting is on the site' : 'Visitor counting is missing from the site');
+  }).catch(function(){ put('no', 'Could not reach the site just now'); })
+  .then(function(){ return fetch('https://api.github.com/repos/' + REPO + '/commits?per_page=1'); })
+  .then(function(r){ return r.json(); }).then(function(c){
+    if (!c || !c[0]) return;
+    var d = new Date(c[0].commit.committer.date);
+    put('', 'Last change to the site: ' + d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }) + ', “' + esc(c[0].commit.message.split('\n')[0]) + '”');
+  }).catch(function(){}).then(function(){
+    put('', 'Domain bought 3 Dec 2026 through Squarespace. Keep auto renew on there so the address never lapses.');
+  });
+}
+
+// ---- start
+var pw = load('pickled-dash-pw') || sessionStorage.getItem('pickled-dash-pw');
+if (pw) unlock(pw, !!load('pickled-dash-pw')).then(open, function(){ store('pickled-dash-pw', null); });
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && token) refresh(); });
+})();
+</script>
+</body>
+</html>
