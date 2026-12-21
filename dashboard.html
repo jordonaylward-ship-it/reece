@@ -134,7 +134,7 @@ ul.tips{margin:0;padding-left:20px;display:grid;gap:8px}
     <p>The site is ready to count visitors. It just needs a free GoatCounter account to send them to. Takes about 3 minutes, once.</p>
     <ol>
       <li>Go to <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener"><b>goatcounter.com/signup</b></a></li>
-      <li>For <b>Code</b> type <b>pickledbargc</b> exactly. Use your own email and a password you'll remember.</li>
+      <li>For <b>Account name</b> type <b>pickledbargc</b> exactly. For <b>Site domain</b> type <b>pickledbargc.com.au</b>. Use your own email and a password you'll remember.</li>
       <li>Once in, tap <b>Settings</b>, then <b>API</b>, then <b>New API token</b>. Name it dashboard, tick <b>Read statistics</b> and save.</li>
       <li>Copy the long token it shows and paste it below.</li>
     </ol>
@@ -304,7 +304,7 @@ $('token-form').addEventListener('submit', function(e){
   api('/api/v0/stats/total', {}).then(function(){
     return saveToken(t);
   }).then(function(){ $('token-err').textContent = ''; $('token').value = ''; open(); }, function(err){
-    token = null; $('token-err').textContent = err && err.message === 'auth' ? 'GoatCounter did not accept that token. Check you ticked Read statistics.' : 'Could not reach GoatCounter. Check the code is pickledbargc and try again.';
+    token = null; $('token-err').textContent = err && err.message === 'auth' ? 'GoatCounter did not accept that token. Check you ticked Read statistics.' : 'Could not reach GoatCounter. Check the account name is pickledbargc and try again.';
   });
 });
 
