@@ -304,7 +304,9 @@ $('token-form').addEventListener('submit', function(e){
   api('/api/v0/stats/total', {}).then(function(){
     return saveToken(t);
   }).then(function(){ $('token-err').textContent = ''; $('token').value = ''; open(); }, function(err){
-    token = null; $('token-err').textContent = err && err.message === 'auth' ? 'GoatCounter did not accept that token. Check you ticked Read statistics.' : 'Could not reach GoatCounter. Check the account name is pickledbargc and try again.';
+    token = null;
+    var d = err && err.detail ? err.detail : '';
+    $('token-err').textContent = err && err.message === 'auth' ? 'GoatCounter did not accept that token. Check your email is verified with GoatCounter and the token has Read statistics ticked. ' + d : (d || 'Could not reach GoatCounter. Try again.');
   });
 });
 
@@ -314,9 +316,16 @@ function api(path, q){
   var url = GC + path + '?' + Object.keys(q).map(function(k){ return k + '=' + encodeURIComponent(q[k]); }).join('&');
   var go = function(){
     return fetch(url, { headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } }).then(function(r){
-      if (r.status === 401 || r.status === 403) throw new Error('auth');
-      if (!r.ok) throw new Error('http ' + r.status);
-      return r.json();
+      if (r.ok) return r.json();
+      return r.text().then(function(t){
+        var why = ''; try { var j = JSON.parse(t); why = j.error || JSON.stringify(j.errors || ''); } catch (e) { why = t.slice(0, 160); }
+        var err = new Error(r.status === 401 || r.status === 403 ? 'auth' : 'http');
+        err.detail = 'GoatCounter said: ' + r.status + ' ' + why; throw err;
+      });
+    }, function(){
+      var err = new Error('blocked');
+      err.detail = 'Could not reach GoatCounter. An ad blocker is the usual cause. Turn it off for pickledbargc.com.au, or try another browser, then try again.';
+      throw err;
     });
   };
   // GoatCounter allows 4 requests a second, so space them out
@@ -357,7 +366,7 @@ function refresh(){
     $('updated').textContent = 'pickledbargc.com.au · updated ' + new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
   }).catch(function(err){
     if (err && err.message === 'auth'){ store('pickled-dash-token', null); token = null; open(); $('token-err').textContent = 'The saved token stopped working. Make a new one and paste it in.'; return; }
-    $('updated').textContent = 'Could not load the stats just now. Pull down to try again.';
+    $('updated').textContent = (err && err.detail) || 'Could not load the stats just now. Refresh to try again.';
   }).then(function(){ if (mine === busy) $('stats').classList.remove('loading'); });
 }
 
